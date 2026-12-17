@@ -1,1337 +1,1230 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lembaga Infaq Nurul Hayah</title>
-    <link rel="icon" type="image/jpeg" href="https://www.upload.ee/image/19930797/Primary_Logo_1.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        nuha: { primary: '#286B56', dark: '#144e36', gold: '#B99A62' }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Poppins', 'sans-serif'],
-                        poppins: ['Poppins', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FFFFFF;
-            color: #333333;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lembaga Infaq Nurul Hayah</title>
+  <meta name="description" content="Membangun Masa Depan Umat Melalui Infaq & Pendidikan bersama Lembaga Infaq Nurul Hayah (NUHA)." />
 
-        body.dark-mode {
-            background-color: #0f172a !important;
-            color: #f1f5f9 !important;
-        }
-        body.dark-mode nav,
-        body.dark-mode div.bg-white,
-        body.dark-mode section.bg-white,
-        body.dark-mode div.bg-gray-50,
-        body.dark-mode main {
-            background-color: #1e293b !important;
-            color: #f8fafc !important;
-            border-color: #334155 !important;
-        }
-        body.dark-mode .text-gray-900,
-        body.dark-mode .text-gray-800,
-        body.dark-mode .text-gray-700 {
-            color: #f1f5f9 !important;
-        }
-        body.dark-mode .text-gray-600,
-        body.dark-mode .text-gray-500 {
-            color: #cbd5e1 !important;
-        }
-        body.dark-mode .border-gray-100,
-        body.dark-mode .border-gray-200 {
-            border-color: #334155 !important;
-        }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        @keyframes shimmerSlide {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(200%); }
-        }
-        .btn-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 50%; height: 100%;
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,215,0,0.45) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-20deg);
-            animation: shimmerSlide 2.5s infinite;
-        }
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-        .program-card-track {
-            display: flex;
-            gap: 1.5rem;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-    </style>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @keyframes nuhaGoldSweep {
+      0% { transform: translateX(-180%) skewX(-20deg); }
+      65%, 100% { transform: translateX(280%) skewX(-20deg); }
+    }
+    .nuha-gold-shimmer {
+      animation: nuhaGoldSweep 2.6s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar for horizontal galleries */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col relative">
+<body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-[#C59B27]/20">
 
-    <!-- TOMBOL MELAYANG QUICK INFAQ DI SISI KIRI -->
-    <button onclick="openQuickInfakModal()" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-[#146438] hover:bg-[#0f4e2b] text-white px-3 py-4 rounded-r-2xl shadow-xl transition-all duration-300 hover:pl-4 flex flex-col items-center gap-2 group cursor-pointer border-r border-t border-b border-emerald-400/30">
-        <i data-lucide="heart" class="w-5 h-5 text-amber-300 animate-pulse group-hover:scale-110 transition"></i>
-        <span class="text-[11px] font-bold tracking-wider uppercase [writing-mode:vertical-lr] rotate-180 py-1">Quick Infaq</span>
+  <!-- ========================================== -->
+  <!-- DESKTOP NAVBAR (TOP)                       -->
+  <!-- ========================================== -->
+  <header id="desktop-navbar" class="hidden lg:block fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm border-b border-slate-100 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <!-- Left: Official Logo -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-3 select-none focus:outline-none">
+        <img
+          src="https://i.imgur.com/2OsVWRY.jpeg"
+          alt="Logo Resmi Lembaga Infaq Nurul Hayah"
+          class="h-12 w-auto object-contain shrink-0 mix-blend-multiply"
+        />
+        <div class="flex flex-col leading-none text-left">
+          <span class="text-[9px] tracking-[0.22em] font-semibold uppercase text-[#0E6B52]">Lembaga Infaq</span>
+          <span class="text-xl font-bold tracking-tight text-[#0E5A46]">Nurul Hayah</span>
+          <span class="text-[8px] font-medium tracking-wide mt-0.5 text-[#B88F28]">Amanah Bersama, Sejahtera, dan Berdaya</span>
+        </div>
+      </button>
+
+      <!-- Center: Navigation Links -->
+      <nav class="flex items-center gap-1 xl:gap-2">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-[#0B1F3A] bg-slate-100/80">
+          Beranda
+        </button>
+
+        <!-- Dropdown: Tentang Kami -->
+        <div class="relative group" onmouseenter="openDropdown('tentang')" onmouseleave="closeDropdowns()">
+          <button onclick="toggleDropdown('tentang')" data-nav="tentang" class="nav-link flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50">
+            Tentang Kami <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" id="chevron-tentang"></i>
+          </button>
+          <div id="dropdown-tentang" class="hidden absolute top-full left-0 pt-2 w-60">
+            <div class="bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-0.5">
+              <button onclick="navigateTo('tentang', { aboutSection: 'about' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">About Us</button>
+              <button onclick="navigateTo('tentang', { aboutSection: 'visi-misi' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">Visi & Misi</button>
+              <button onclick="navigateTo('tentang', { aboutSection: 'struktur' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">Struktur Organisasi</button>
+              <button onclick="navigateTo('tentang', { aboutSection: 'kantor' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">Kantor Layanan</button>
+              <button onclick="navigateTo('tentang', { aboutSection: 'rekening' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">Rekening Resmi</button>
+              <button onclick="navigateTo('tentang', { aboutSection: 'legalitas' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium transition-colors">Legalitas Lembaga</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown: Program -->
+        <div class="relative group" onmouseenter="openDropdown('program')" onmouseleave="closeDropdowns()">
+          <button onclick="toggleDropdown('program')" data-nav="program" class="nav-link flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50">
+            Program <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" id="chevron-program"></i>
+          </button>
+          <div id="dropdown-program" class="hidden absolute top-full left-0 pt-2 w-64">
+            <div class="bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-0.5" id="desktop-program-dropdown"></div>
+          </div>
+        </div>
+
+        <button data-nav="berita" onclick="navigateTo('berita')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50">
+          Berita & Artikel
+        </button>
+
+        <button data-nav="laporan" onclick="navigateTo('laporan')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50">
+          Laporan
+        </button>
+
+        <button data-nav="kontak" onclick="navigateTo('kontak')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50">
+          Kontak
+        </button>
+      </nav>
+
+      <!-- Right: Auth & CTA -->
+      <div class="flex items-center gap-3">
+        <div id="desktop-auth-area"></div>
+        <button onclick="navigateTo('infaq')" class="px-5 py-2.5 rounded-full bg-[#0E5A46] hover:bg-[#0B4636] text-white text-sm font-semibold shadow-md shadow-[#0E5A46]/20 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+          <span>Tunaikan Infaq</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MOBILE HEADER & BOTTOM NAVIGATION BAR      -->
+  <!-- ========================================== -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+    <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 select-none">
+      <img src="https://i.imgur.com/2OsVWRY.jpeg" alt="Logo NUHA" class="h-10 w-auto object-contain shrink-0 mix-blend-multiply" />
+      <div class="flex flex-col leading-none text-left">
+        <span class="text-[8px] tracking-[0.2em] font-semibold uppercase text-[#0E6B52]">Lembaga Infaq</span>
+        <span class="text-base font-bold tracking-tight text-[#0E5A46]">Nurul Hayah</span>
+        <span class="text-[7px] font-medium tracking-wide mt-0.5 text-[#B88F28]">Amanah Bersama, Sejahtera, dan Berdaya</span>
+      </div>
     </button>
+    <button onclick="navigateTo('infaq')" class="px-3.5 py-1.5 rounded-full bg-[#0E5A46] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+      <span>Infaq</span>
+      <i data-lucide="arrow-right" class="w-3 h-3 text-[#E2C266]"></i>
+    </button>
+  </header>
 
-    <div id="app-root" class="w-full min-h-screen flex flex-col"></div>
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/98 backdrop-blur-lg border-t border-slate-200/80 shadow-[0_-6px_24px_rgba(14,90,70,0.08)]" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="grid grid-cols-5 h-16 px-1">
+      <button onclick="navigateTo('beranda')" data-mnav="beranda" class="mnav-btn flex flex-col items-center justify-center gap-1 relative transition-colors">
+        <span class="mnav-indicator hidden absolute top-0 w-8 h-0.5 rounded-full bg-[#C59B27]"></span>
+        <i data-lucide="home" class="w-5 h-5 text-slate-400"></i>
+        <span class="text-[10px] font-semibold text-slate-500">Beranda</span>
+      </button>
+      <button onclick="openMobileSheet('tentang')" data-mnav="tentang" class="mnav-btn flex flex-col items-center justify-center gap-1 relative transition-colors">
+        <span class="mnav-indicator hidden absolute top-0 w-8 h-0.5 rounded-full bg-[#C59B27]"></span>
+        <i data-lucide="info" class="w-5 h-5 text-slate-400"></i>
+        <span class="text-[10px] font-semibold text-slate-500">Tentang</span>
+      </button>
+      <button onclick="openMobileSheet('program')" data-mnav="program" class="mnav-btn flex flex-col items-center justify-center gap-1 relative transition-colors">
+        <span class="mnav-indicator hidden absolute top-0 w-8 h-0.5 rounded-full bg-[#C59B27]"></span>
+        <i data-lucide="heart-handshake" class="w-5 h-5 text-slate-400"></i>
+        <span class="text-[10px] font-semibold text-slate-500">Program</span>
+      </button>
+      <button onclick="navigateTo('berita')" data-mnav="berita" class="mnav-btn flex flex-col items-center justify-center gap-1 relative transition-colors">
+        <span class="mnav-indicator hidden absolute top-0 w-8 h-0.5 rounded-full bg-[#C59B27]"></span>
+        <i data-lucide="newspaper" class="w-5 h-5 text-slate-400"></i>
+        <span class="text-[10px] font-semibold text-slate-500">Berita</span>
+      </button>
+      <button onclick="openMobileSheet('akun')" data-mnav="akun" class="mnav-btn flex flex-col items-center justify-center gap-1 relative transition-colors">
+        <span class="mnav-indicator hidden absolute top-0 w-8 h-0.5 rounded-full bg-[#C59B27]"></span>
+        <i data-lucide="menu" class="w-5 h-5 text-slate-400"></i>
+        <span class="text-[10px] font-semibold text-slate-500">Lainnya</span>
+      </button>
+    </div>
+  </nav>
 
-    <!-- FIREBASE INITIALIZATION & REALTIME SYNC FOR PUBLIC WEBSITE -->
-    <script type="module">
-        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Mobile Bottom Sheet -->
+  <div id="mobile-sheet-backdrop" onclick="closeMobileSheet()" class="hidden lg:hidden fixed inset-0 z-[60] flex items-end justify-center bg-[#0B1F3A]/40 backdrop-blur-[2px]">
+    <div onclick="event.stopPropagation()" class="w-full bg-white rounded-t-3xl p-6 shadow-2xl max-h-[80vh] overflow-y-auto" style="padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));">
+      <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="mobile-sheet-title" class="text-lg font-bold text-[#0B1F3A]">Menu</h3>
+        <button onclick="closeMobileSheet()" class="p-2 rounded-full bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="mobile-sheet-content" class="space-y-1.5"></div>
+    </div>
+  </div>
 
-        // Firebase Configuration (linuhawebsite)
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-            apiKey: "AIzaSyDd-w0bzJ_Qijy-aMCv7NszYXO0isQHuXI",
-            authDomain: "linuhawebsite.firebaseapp.com",
-            projectId: "linuhawebsite",
-            storageBucket: "linuhawebsite.firebasestorage.app",
-            messagingSenderId: "976390167378",
-            appId: "1:976390167378:web:8d7af05b7b34ef0eef388b",
-            measurementId: "G-1N5Z4SE0D7"
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT CONTAINER                     -->
+  <!-- ========================================== -->
+  <main id="app-content" class="pb-16 lg:pb-0"></main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER                                     -->
+  <!-- ========================================== -->
+  <footer class="bg-gradient-to-br from-[#093D2F] via-[#0B4636] to-[#0E5A46] text-emerald-50/90 pt-16 pb-28 lg:pb-12 border-t border-[#C59B27]/30">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 select-none">
+            <div class="bg-white rounded-xl p-1 shadow-sm shrink-0">
+              <img src="https://i.imgur.com/2OsVWRY.jpeg" alt="Logo Resmi Lembaga Infaq Nurul Hayah" class="h-12 w-auto object-contain rounded-lg" />
+            </div>
+            <div class="flex flex-col leading-none text-left">
+              <span class="text-[9px] tracking-[0.22em] font-semibold uppercase text-amber-300">Lembaga Infaq</span>
+              <span class="text-xl font-bold tracking-tight text-white">Nurul Hayah</span>
+              <span class="text-[8px] font-medium tracking-wide mt-0.5 text-slate-300">Amanah Bersama, Sejahtera, dan Berdaya</span>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-emerald-100/80">
+            Mewujudkan kesejahteraan merata, mencetak generasi muslim mandiri, dan membangun masa depan berakhlak mulia.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Navigasi</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="navigateTo('beranda')" class="hover:text-[#E2C266]">Beranda</button></li>
+            <li><button onclick="navigateTo('tentang')" class="hover:text-[#E2C266]">Tentang Kami</button></li>
+            <li><button onclick="navigateTo('program')" class="hover:text-[#E2C266]">Program Kebaikan</button></li>
+            <li><button onclick="navigateTo('berita')" class="hover:text-[#E2C266]">Berita & Artikel</button></li>
+            <li><button onclick="navigateTo('laporan')" class="hover:text-[#E2C266]">Laporan Transparansi</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Kontak Resmi</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#E2C266] shrink-0"></i> Jl. Lingkar Provinsi No.07, Sawah, Bulakelor, Ketanggungan, Brebes Regency.</li>
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#E2C266]"></i> +62 823-3336-2299</li>
+            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-[#E2C266]"></i> infaqnuha@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/70">
+        <p>© 2026 Lembaga Infaq Nurul Hayah. Hak Cipta Dilindungi.</p>
+        <p>Amanah Bersama, Sejahtera, dan Berdaya</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-8 right-6 z-[80] bg-[#0E5A46] text-white px-5 py-3 rounded-xl shadow-2xl border border-[#C59B27]/50 flex items-center gap-2.5 text-sm font-medium">
+    <i data-lucide="check" class="w-4 h-4 text-[#E2C266]"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION LOGIC & FIREBASE AUTH          -->
+  <!-- ========================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDd-w0bzJ_Qijy-aMCv7NszYXO0isQHuXI",
+      authDomain: "linuhawebsite.firebaseapp.com",
+      projectId: "linuhawebsite",
+      storageBucket: "linuhawebsite.firebasestorage.app",
+      messagingSenderId: "976390167378",
+      appId: "1:976390167378:web:8d7af05b7b34ef0eef388b",
+      measurementId: "G-1N5Z4SE0D7"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+
+    // ==========================================
+    // OFFICIAL DATA
+    // ==========================================
+    const OFFICIAL_INFO = {
+      name: 'Lembaga Infaq Nurul Hayah',
+      tagline: 'Amanah Bersama, Sejahtera, dan Berdaya',
+      motto: 'Mewujudkan kesejahteraan merata, mencetak generasi muslim mandiri, dan membangun masa depan berakhlak mulia.',
+      whatsapp: '+62 823-3336-2299',
+      email: 'infaqnuha@gmail.com',
+      address: 'Jl. Lingkar Provinsi No.07, Sawah, Bulakelor, Ketanggungan, Brebes Regency.',
+      bankName: 'Bank Syariah Indonesia (BSI)',
+      accountName: 'Lembaga Infaq Nurul Hayah',
+      accountNumber: '7282403368',
+      hours: 'Senin – Sabtu, 08.00 – 17.00 WIB (Minggu Tutup)'
+    };
+
+    const PROGRAM_CATEGORIES = [
+      'Semua Program',
+      'Infaq Pendidikan',
+      'Bantuan Santri',
+      'Bantuan Dhuafa',
+      'Pembangunan Infrastruktur',
+      'Program Sosial',
+      'Program Kemanusiaan'
+    ];
+
+    const PROGRAMS = [
+      {
+        id: 1,
+        category: 'Infaq Pendidikan',
+        title: 'Beasiswa Pendidikan Generasi Umat',
+        desc: 'Membantu biaya pendidikan bagi pelajar berprestasi dari keluarga kurang mampu agar dapat terus menuntut ilmu.',
+        goal: 'Menjamin keberlanjutan pendidikan dan mencetak generasi berakhlak mulia.',
+        collected: null,
+        target: null,
+        images: [
+          'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 2,
+        category: 'Bantuan Santri',
+        title: 'Dukungan Kebutuhan Santri Penghafal Al-Qur’an',
+        desc: 'Penyaluran bantuan kitab, mushaf, serta kebutuhan pokok harian bagi santri di pesantren mitra.',
+        goal: 'Meringankan beban santri agar fokus dalam belajar dan menghafal Al-Qur’an.',
+        collected: null,
+        target: null,
+        images: [
+          'https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 3,
+        category: 'Bantuan Dhuafa',
+        title: 'Paket Sembako & Kepedulian Dhuafa',
+        desc: 'Distribusi paket kebutuhan pokok bagi keluarga dhuafa dan lansia di wilayah sekitar.',
+        goal: 'Menghadirkan ketahanan pangan dan kebahagiaan bagi masyarakat yang membutuhkan.',
+        collected: null,
+        target: null,
+        images: [
+          'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 4,
+        category: 'Pembangunan Infrastruktur',
+        title: 'Sarana Belajar & Fasilitas Ibadah',
+        desc: 'Dukungan renovasi dan pembangunan ruang belajar, perpustakaan, serta fasilitas ibadah yang layak.',
+        goal: 'Menyediakan lingkungan pendidikan dan ibadah yang nyaman dan aman.',
+        collected: null,
+        target: null,
+        images: [
+          'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80'
+        ]
+      }
+    ];
+
+    const ARTICLES = [
+      {
+        id: 1,
+        category: 'Pendidikan',
+        title: 'Peran Infaq dalam Membangun Masa Depan Pendidikan Umat',
+        author: 'Redaksi NUHA',
+        date: '12 Desember 2026',
+        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80',
+        content: 'Infaq merupakan salah satu instrumen filantropi Islam yang memiliki dampak besar dalam memperkuat sektor pendidikan. Melalui pengelolaan yang amanah dan transparan, setiap kebaikan yang dititipkan menjadi investasi jangka panjang bagi lahirnya generasi unggul dan berdaya.'
+      },
+      {
+        id: 2,
+        category: 'Kegiatan Sosial',
+        title: 'Transparansi dan Amanah sebagai Pondasi Pengelolaan Dana Umat',
+        author: 'Redaksi NUHA',
+        date: '05 Desember 2026',
+        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
+        content: 'Kepercayaan donatur adalah amanah utama. Lembaga Infaq Nurul Hayah berkomitmen menyajikan laporan penyaluran dan kegiatan secara berkala agar setiap pihak dapat menyaksikan langsung manfaat dari infaq yang ditunaikan.'
+      }
+    ];
+
+    // ==========================================
+    // STATE
+    // ==========================================
+    const state = {
+      currentPage: 'beranda',
+      aboutSection: 'about',
+      programFilter: 'Semua Program',
+      selectedProgram: null,
+      activeProgramPhotoIdx: 0,
+      selectedInfaqProgram: null,
+      selectedArticle: null,
+      isRegister: false,
+      user: null,
+      toastTimer: null
+    };
+
+    // Populate desktop program dropdown
+    const desktopProgDrop = document.getElementById('desktop-program-dropdown');
+    desktopProgDrop.innerHTML = PROGRAM_CATEGORIES.map((cat) => `
+      <button onclick="navigateTo('program', { programFilter: '${cat}' })" class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm ${cat === 'Semua Program' ? 'text-[#0B1F3A] bg-[#FAF8F3] font-bold mb-1' : 'text-slate-700 hover:bg-[#FAF8F3] hover:text-[#0B1F3A] font-medium'} transition-colors">
+        ${cat}
+      </button>
+    `).join('');
+
+    // Scroll shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('desktop-navbar');
+      if (window.scrollY > 24) {
+        nav.classList.add('bg-white/95', 'shadow-[0_4px_24px_rgba(11,31,58,0.06)]', 'py-2.5');
+        nav.classList.remove('bg-white/90', 'border-b', 'border-slate-100', 'py-4');
+      } else {
+        nav.classList.remove('bg-white/95', 'shadow-[0_4px_24px_rgba(11,31,58,0.06)]', 'py-2.5');
+        nav.classList.add('bg-white/90', 'border-b', 'border-slate-100', 'py-4');
+      }
+    });
+
+    // Firebase Auth Listener
+    onAuthStateChanged(auth, (firebaseUser) => {
+      if (firebaseUser) {
+        state.user = {
+          uid: firebaseUser.uid,
+          name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Member NUHA',
+          email: firebaseUser.email
         };
+      } else {
+        state.user = null;
+      }
+      renderDesktopAuth();
+    });
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'linuha-default-app';
-        const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    // Helpers
+    window.showToast = (msg) => {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    };
 
-        // Authenticate & Real-Time Sync dengan Firestore
-        async function initFirebaseSync() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else if (!auth.currentUser) {
-                    await signInAnonymously(auth);
-                }
+    window.copyText = (text, label) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`);
+      } catch {
+        showToast(`Salin manual: ${text}`);
+      }
+      document.body.removeChild(textarea);
+    };
 
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'database', 'main_db');
-                
-                // Listener Real-time Firestore
-                onSnapshot(docRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        const remoteData = docSnap.data();
-                        window.DB = Object.assign({}, window.initialDB, remoteData);
-                        localStorage.setItem('NUHA_DATABASE', JSON.stringify(window.DB));
-                        if (typeof window.renderApp === 'function') {
-                            window.renderApp();
-                        }
-                    }
-                }, (error) => {
-                    console.warn("Firestore listener fallback to LocalStorage:", error);
-                });
-            } catch (err) {
-                console.error("Firebase init error:", err);
-            }
+    window.openDropdown = (name) => {
+      closeDropdowns();
+      document.getElementById(`dropdown-${name}`)?.classList.remove('hidden');
+      document.getElementById(`chevron-${name}`)?.classList.add('rotate-180');
+    };
+
+    window.closeDropdowns = () => {
+      ['tentang', 'program'].forEach((n) => {
+        document.getElementById(`dropdown-${n}`)?.classList.add('hidden');
+        document.getElementById(`chevron-${n}`)?.classList.remove('rotate-180');
+      });
+    };
+
+    window.toggleDropdown = (name) => {
+      const el = document.getElementById(`dropdown-${name}`);
+      if (el.classList.contains('hidden')) openDropdown(name);
+      else closeDropdowns();
+    };
+
+    window.openMobileSheet = (type) => {
+      const title = document.getElementById('mobile-sheet-title');
+      const content = document.getElementById('mobile-sheet-content');
+      if (type === 'tentang') {
+        title.textContent = 'Tentang Kami';
+        content.innerHTML = [
+          { id: 'about', label: 'About Us' },
+          { id: 'visi-misi', label: 'Visi & Misi' },
+          { id: 'struktur', label: 'Struktur Organisasi' },
+          { id: 'kantor', label: 'Kantor Layanan' },
+          { id: 'rekening', label: 'Rekening Resmi' },
+          { id: 'legalitas', label: 'Legalitas Lembaga' }
+        ].map((sub) => `
+          <button onclick="navigateTo('tentang', { aboutSection: '${sub.id}' })" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-[#FAF8F3] text-slate-800 font-medium text-sm">
+            <span>${sub.label}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C59B27]"></i>
+          </button>
+        `).join('');
+      } else if (type === 'program') {
+        title.textContent = 'Program Kebaikan';
+        content.innerHTML = PROGRAM_CATEGORIES.map((cat) => `
+          <button onclick="navigateTo('program', { programFilter: '${cat}' })" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-[#FAF8F3] text-slate-800 font-medium text-sm">
+            <span>${cat}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C59B27]"></i>
+          </button>
+        `).join('');
+      } else {
+        title.textContent = 'Menu & Akses Cepat';
+        content.innerHTML = `
+          <button onclick="navigateTo('infaq')" class="w-full flex items-center justify-between px-4 py-4 rounded-xl bg-[#0E5A46] text-white font-semibold text-sm">
+            <span class="flex items-center gap-3"><i data-lucide="hand-heart" class="w-5 h-5 text-[#E2C266]"></i> Tunaikan Infaq</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266]"></i>
+          </button>
+          <button onclick="navigateTo('laporan')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 text-slate-800 font-medium text-sm">
+            <span class="flex items-center gap-3"><i data-lucide="file-bar-chart-2" class="w-5 h-5 text-[#0E5A46]"></i> Laporan Transparansi</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          <button onclick="navigateTo('kontak')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-50 text-slate-800 font-medium text-sm">
+            <span class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-[#0E5A46]"></i> Kontak Resmi</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          ${state.user ? `
+            <button onclick="handleLogout()" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-red-50 border border-red-100 text-red-600 font-semibold text-sm">
+              <span class="flex items-center gap-3"><i data-lucide="log-out" class="w-5 h-5"></i> Keluar (${state.user.name})</span>
+            </button>
+          ` : `
+            <button onclick="navigateTo('login')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#FAF8F3] border border-[#C59B27]/30 text-[#0B1F3A] font-semibold text-sm">
+              <span class="flex items-center gap-3"><i data-lucide="user" class="w-5 h-5 text-[#C59B27]"></i> Masuk Member (Email / Google)</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-[#C59B27]"></i>
+            </button>
+          `}
+        `;
+      }
+      document.getElementById('mobile-sheet-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeMobileSheet = () => {
+      document.getElementById('mobile-sheet-backdrop').classList.add('hidden');
+    };
+
+    window.navigateTo = (page, options = {}) => {
+      state.currentPage = page;
+      if (options.aboutSection) state.aboutSection = options.aboutSection;
+      if (options.programFilter) state.programFilter = options.programFilter;
+      if (options.programId) {
+        state.selectedProgram = PROGRAMS.find((p) => p.id === options.programId) || null;
+        state.activeProgramPhotoIdx = 0;
+      }
+      if (options.infaqProgramId) {
+        state.selectedInfaqProgram = PROGRAMS.find((p) => p.id === options.infaqProgramId) || null;
+      }
+      if (options.articleId) {
+        state.selectedArticle = ARTICLES.find((a) => a.id === options.articleId) || null;
+      }
+      closeDropdowns();
+      closeMobileSheet();
+      updateNavHighlight();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setProgramPhoto = (idx) => {
+      state.activeProgramPhotoIdx = idx;
+      renderPage();
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+      showToast('Anda telah keluar dari akun.');
+      navigateTo('beranda');
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast('Berhasil masuk dengan akun Google!');
+        navigateTo('beranda');
+      } catch (err) {
+        showToast(err.message || 'Gagal masuk dengan Google.');
+      }
+    };
+
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      if (!email || !password) {
+        showToast('Silakan masukkan email dan kata sandi.');
+        return;
+      }
+      try {
+        if (state.isRegister) {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showToast('Pendaftaran member berhasil!');
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast('Berhasil masuk sebagai Member!');
         }
+        navigateTo('beranda');
+      } catch (err) {
+        showToast(err.message || 'Gagal autentikasi. Periksa kembali email & kata sandi.');
+      }
+    };
 
-        // Expose global Save function to sync back to Firestore
-        window.saveDBToFirebase = async function() {
-            if (!auth.currentUser) return;
-            try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'database', 'main_db');
-                await setDoc(docRef, window.DB, { merge: true });
-            } catch(e) {
-                console.error("Gagal simpan ke Firebase:", e);
-            }
-        };
+    window.toggleAuthMode = () => {
+      state.isRegister = !state.isRegister;
+      renderPage();
+    };
 
-        initFirebaseSync();
-    </script>
+    window.handleMidtransCheckout = (e) => {
+      e.preventDefault();
+      const nominal = Number(document.getElementById('infaq-nominal').value);
+      if (!nominal || nominal < 10000) {
+        showToast('Minimal nominal infaq Rp 10.000.');
+        return;
+      }
+      showToast('Menyiapkan sesi pembayaran Midtrans... Hubungkan endpoint Midtrans Snap pada backend Anda.');
+    };
 
-    <!-- MODAL PANEL QUICK INFAQ KECIL -->
-    <div id="quick-infak-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity duration-300">
-        <div class="max-w-md w-full bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl relative border border-gray-100 space-y-5 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeQuickInfakModal()" class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 p-1">
-                <i data-lucide="x" class="w-5 h-5"></i>
+    function renderDesktopAuth() {
+      const area = document.getElementById('desktop-auth-area');
+      if (!area) return;
+      if (state.user) {
+        area.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('infaq')" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0E5A46] text-xs font-bold flex items-center gap-2 transition-colors">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-[#C59B27]"></i>
+              <span>${state.user.name}</span>
             </button>
-
-            <div class="text-left space-y-1 pt-1">
-                <h2 class="text-xl font-bold font-sans text-slate-900">Salurkan Infaq Terbaik Anda</h2>
-                <p class="text-xs text-gray-500">Pilih rekening tujuan dan tunaikan dengan mudah</p>
-            </div>
-
-            <!-- STEP 1: FORM PENGISIAN & PILIH REKENING -->
-            <div id="qi-step-1" class="space-y-4 text-left">
-                <div>
-                    <label class="text-xs font-bold text-gray-700 block mb-1">Nominal Infaq (Rp) <span class="text-rose-500">*</span></label>
-                    <input type="text" id="qi-amount" placeholder="Contoh: 50.000" oninput="formatNumberInput(this)" class="w-full p-3 border border-gray-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-nuha-primary focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="text-xs font-bold text-gray-700 block mb-1">Nama Donatur</label>
-                    <input type="text" id="qi-donor-name" placeholder="Nama Anda / Hamba Allah" class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-nuha-primary focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="text-xs font-bold text-gray-700 block mb-2">Pilih Rekening / QRIS Tujuan <span class="text-rose-500">*</span></label>
-                    <div id="qi-methods-list" class="space-y-2">
-                        <!-- Rendered via JS -->
-                    </div>
-                </div>
-
-                <button onclick="processQuickInfakStep1()" class="btn-shimmer w-full py-3.5 bg-[#146438] text-white font-bold text-xs rounded-2xl hover:bg-[#0f4e2b] transition shadow-md mt-2">
-                    Tunaikan Infaq Sekarang &rarr;
-                </button>
-            </div>
-
-            <!-- STEP 2: INSTRUKSI TRANSFER & KONFIRMASI -->
-            <div id="qi-step-2" class="hidden space-y-4 text-left border-t border-gray-100 pt-3">
-                <div class="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-2">
-                    <span class="text-[11px] font-bold text-emerald-800 uppercase block">Instruksi Pembayaran Transfer:</span>
-                    <div id="qi-target-info" class="text-xs text-gray-800 font-medium"></div>
-                    <div class="pt-2 border-t border-emerald-200/60 flex justify-between items-center">
-                        <span class="text-xs text-gray-600">Total Nominal:</span>
-                        <span id="qi-total-display" class="font-bold text-sm text-emerald-700 font-mono"></span>
-                    </div>
-                </div>
-
-                <div class="text-center pt-2 space-y-3">
-                    <p class="text-xs font-semibold text-gray-700">Jika sudah berinfaq, silahkan pencet tombol di bawah</p>
-                    <button onclick="goToKonfirmasiFromQuickInfak()" class="btn-shimmer w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-2xl shadow-lg transition">
-                        Konfirmasi INFAQ &rarr;
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL POPUP UCAPAN TERIMA KASIH (JAZAKUMULLAHU KHAIRAN) -->
-    <div id="thankyou-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-300">
-        <div class="max-w-md w-full bg-white rounded-[32px] p-8 shadow-2xl text-center space-y-5 border border-emerald-100 relative transform transition-all scale-100">
-            <button onclick="closeThankYouModal()" class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 p-1">
-                <i data-lucide="x" class="w-5 h-5"></i>
+            <button onclick="handleLogout()" title="Keluar" class="p-2 rounded-full border border-slate-200 hover:bg-red-50 hover:text-red-600 text-slate-500 transition-colors">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             </button>
-            
-            <div class="w-20 h-20 bg-emerald-100/80 rounded-full flex items-center justify-center mx-auto text-emerald-700 animate-bounce">
-                <i data-lucide="heart-handshake" class="w-10 h-10"></i>
-            </div>
-            
-            <div class="space-y-2">
-                <span class="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">Konfirmasi Berhasil</span>
-                <h3 class="text-xl sm:text-2xl font-bold font-poppins text-gray-900">Jazakumullahu Khairan Katsiran</h3>
-                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-sans px-2">
-                    Terima kasih telah menunaikan infaq melalui <strong>Lembaga Infaq Nurul Hayah</strong>. Semoga Allah SWT membalas kebaikan Anda dengan keberkahan rezeki, kebahagiaan, serta pahala yang melimpah. Aamiin ya Rabbal 'Alamin.
+          </div>
+        `;
+      } else {
+        area.innerHTML = `
+          <button onclick="navigateTo('login')" class="px-4 py-2 rounded-full border border-slate-200 hover:bg-slate-50 text-[#0E5A46] text-xs font-bold transition-colors">
+            Masuk
+          </button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const isActive = btn.dataset.nav === state.currentPage ||
+          (btn.dataset.nav === 'berita' && state.currentPage === 'berita-detail') ||
+          (btn.dataset.nav === 'program' && state.currentPage === 'program-detail');
+        btn.classList.toggle('text-[#0B1F3A]', isActive);
+        btn.classList.toggle('bg-slate-100/80', isActive);
+        btn.classList.toggle('text-slate-600', !isActive);
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach((btn) => {
+        const id = btn.dataset.mnav;
+        const isActive =
+          (id === 'beranda' && state.currentPage === 'beranda') ||
+          (id === 'tentang' && state.currentPage === 'tentang') ||
+          (id === 'program' && (state.currentPage === 'program' || state.currentPage === 'program-detail')) ||
+          (id === 'berita' && (state.currentPage === 'berita' || state.currentPage === 'berita-detail')) ||
+          (id === 'akun' && ['laporan', 'kontak', 'infaq', 'login'].includes(state.currentPage));
+
+        btn.querySelector('.mnav-indicator').classList.toggle('hidden', !isActive);
+        const icon = btn.querySelector('svg');
+        const label = btn.querySelector('span:last-child');
+        if (icon) {
+          icon.classList.toggle('text-[#0E5A46]', isActive);
+          icon.classList.toggle('text-slate-400', !isActive);
+        }
+        if (label) {
+          label.classList.toggle('text-[#0E5A46]', isActive);
+          label.classList.toggle('text-slate-500', !isActive);
+        }
+      });
+    }
+
+    function shimmerButton(label, onclickAttr, extraClass = '') {
+      return `
+        <button type="button" onclick="${onclickAttr}" class="relative overflow-hidden py-3.5 px-6 rounded-xl bg-[#0E5A46] hover:bg-[#0B4636] text-white font-bold text-sm shadow-md transition-all group ${extraClass}">
+          <span class="nuha-gold-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#F5D77F]/55 to-transparent"></span>
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            <span>${label}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266] transition-transform duration-300 group-hover:translate-x-1"></i>
+          </span>
+        </button>
+      `;
+    }
+
+    // ==========================================
+    // PAGE RENDERERS
+    // ==========================================
+    function renderPage() {
+      const container = document.getElementById('app-content');
+
+      if (state.currentPage === 'beranda') {
+        container.innerHTML = `
+          <div class="pt-6 lg:pt-24">
+            <!-- Hero -->
+            <section class="max-w-7xl mx-auto px-6 py-12 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+              <div class="space-y-6">
+                <h1 class="text-4xl lg:text-5xl font-extrabold text-[#0B1F3A] leading-tight tracking-tight">
+                  Membangun Masa Depan Umat Melalui Infaq & Pendidikan
+                </h1>
+                <p class="text-slate-600 text-base lg:text-lg leading-relaxed">
+                  Lembaga Infaq Nurul Hayah mengelola dan menyalurkan dana infaq secara transparan, amanah, dan profesional demi menghadirkan pendidikan berkualitas serta kesejahteraan bagi santri dan dhuafa di seluruh Indonesia.
                 </p>
-            </div>
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <button onclick="navigateTo('infaq')" class="px-7 py-3.5 rounded-full bg-[#0E5A46] hover:bg-[#0B4636] text-white font-bold text-sm shadow-lg shadow-[#0E5A46]/20 flex items-center gap-2 transition-transform hover:-translate-y-0.5">
+                    <span>Tunaikan Infaq</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266]"></i>
+                  </button>
+                  <button onclick="navigateTo('tentang', { aboutSection: 'about' })" class="px-7 py-3.5 rounded-full border border-slate-200 hover:bg-slate-50 text-[#0E5A46] font-bold text-sm transition-colors">
+                    Kenali Kami
+                  </button>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-100 aspect-[4/3]">
+                  <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" alt="Aktivitas Pendidikan Islam" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </section>
 
-            <button onclick="closeThankYouModal()" class="btn-shimmer w-full py-3.5 bg-[#146438] hover:bg-[#0f4e2b] text-white font-bold text-xs rounded-full shadow-lg transition">
-                Tutup & Kembali ke Beranda
-            </button>
-        </div>
-    </div>
-
-    <!-- MODAL POPUP LOGIN DONATUR -->
-    <div id="login-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity duration-300">
-        <div class="max-w-md w-full bg-white rounded-[28px] p-8 shadow-2xl relative border border-gray-100 space-y-6">
-            <button onclick="closeLoginModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600 p-1">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="text-left space-y-1">
-                <h2 id="modal-auth-title" class="text-2xl font-bold font-sans text-slate-900">Masuk ke Akun Anda</h2>
-                <p id="modal-auth-desc" class="text-sm text-gray-500 font-normal">Silakan masuk untuk melanjutkan</p>
-            </div>
-
-            <button onclick="loginWithGoogleModal()" class="w-full py-3.5 px-4 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 transition flex items-center justify-center gap-3">
-                <svg class="w-5 h-5" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                </svg>
-                <span>Masuk dengan Google</span>
-            </button>
-
-            <div class="relative flex py-1 items-center">
-                <div class="flex-grow border-t border-gray-200"></div>
-                <span class="flex-shrink mx-4 text-xs text-gray-400 font-normal">Atau masuk dengan email</span>
-                <div class="flex-grow border-t border-gray-200"></div>
-            </div>
-
-            <form onsubmit="event.preventDefault(); submitModalLogin();" class="space-y-4 text-left">
-                <div id="reg-extra-fields" class="hidden space-y-4">
+            <!-- Kenapa Berbagi -->
+            <section class="bg-[#FAF8F3] py-16">
+              <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4">
+                  <h2 class="text-3xl font-bold text-[#0B1F3A]">Kenapa Berbagi Bersama Lembaga Infaq Nurul Hayah?</h2>
+                  <p class="text-slate-600 leading-relaxed text-sm lg:text-base">
+                    Kami hadir sebagai penggerak sosial skala nasional yang berfokus pada penghimpunan dan penyaluran infaq untuk pembangunan infrastruktur pendidikan Islam serta pemberdayaan kesejahteraan umat.
+                  </p>
+                  <button onclick="navigateTo('tentang', { aboutSection: 'about' })" class="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#C59B27] pt-2">
+                    Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                  <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-[#FAF8F3] flex items-center justify-center shrink-0"><i data-lucide="building-2" class="w-5 h-5 text-[#C59B27]"></i></div>
                     <div>
-                        <label class="text-sm font-semibold text-gray-800">Nama Lengkap <span class="text-rose-500">*</span></label>
-                        <input type="text" id="modal-reg-name" placeholder="Nama Lengkap" class="w-full mt-1.5 p-3.5 border border-gray-200 rounded-xl text-sm">
+                      <h3 class="font-bold text-sm text-[#0B1F3A]">Pembangunan Infrastruktur</h3>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">Membangun sekolah, perpustakaan, dan asrama yang layak bagi santri dan masyarakat yang membutuhkan.</p>
                     </div>
-                </div>
-
-                <div>
-                    <label class="text-sm font-semibold text-gray-800">Email <span class="text-rose-500">*</span></label>
-                    <input type="email" id="modal-email" placeholder="email@example.com" class="w-full mt-1.5 p-3.5 border border-gray-200 rounded-xl text-sm" required>
-                </div>
-
-                <div>
-                    <label class="text-sm font-semibold text-gray-800">Password <span class="text-rose-500">*</span></label>
-                    <div class="relative mt-1.5">
-                        <input type="password" id="modal-password" placeholder="Masukkan password" class="w-full p-3.5 pr-11 border border-gray-200 rounded-xl text-sm" required>
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400">
-                            <i data-lucide="eye" id="pass-eye-icon" class="w-5 h-5"></i>
-                        </button>
+                  </div>
+                  <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-[#FAF8F3] flex items-center justify-center shrink-0"><i data-lucide="graduation-cap" class="w-5 h-5 text-[#C59B27]"></i></div>
+                    <div>
+                      <h3 class="font-bold text-sm text-[#0B1F3A]">Pendidikan Inklusif</h3>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">Menyediakan beasiswa, seragam, hingga fasilitas digital gratis untuk yatim & dhuafa.</p>
                     </div>
+                  </div>
+                  <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-[#FAF8F3] flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5 text-[#C59B27]"></i></div>
+                    <div>
+                      <h3 class="font-bold text-sm text-[#0B1F3A]">Amanah & Transparan</h3>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">Diampu oleh para ulama dengan sistem pelaporan dana yang jelas dan terpercaya.</p>
+                    </div>
+                  </div>
                 </div>
+              </div>
+            </section>
 
-                <button type="submit" id="modal-btn-submit" class="btn-shimmer w-full py-3.5 bg-[#146438] text-white font-bold text-base rounded-full hover:bg-[#0f4e2b] transition shadow-md mt-2">
-                    Masuk
+            <!-- Program Kebaikan -->
+            <section class="max-w-7xl mx-auto px-6 py-16 space-y-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <h2 class="text-3xl font-bold text-[#0B1F3A]">Saluran Infaq & Kepedulian</h2>
+                <button onclick="navigateTo('program', { programFilter: 'Semua Program' })" class="text-sm font-bold text-[#0B1F3A] hover:text-[#C59B27] inline-flex items-center gap-1">
+                  Lihat Semua <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
-            </form>
+              </div>
+              <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${PROGRAMS.map((prog) => `
+                  <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden">
+                      <img src="${prog.images[0]}" alt="${prog.title}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div>
+                        <h3 class="font-bold text-[#0B1F3A]">${prog.title}</h3>
+                        <p class="text-xs text-slate-500 mt-2 line-clamp-3">${prog.desc}</p>
+                      </div>
+                      <button onclick="navigateTo('program-detail', { programId: ${prog.id} })" class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-[#0E5A46] hover:text-white text-[#0E5A46] text-xs font-bold transition-colors">
+                        Lihat Detail
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
 
-            <div class="text-center pt-2 border-t border-gray-100">
-                <p id="modal-toggle-prompt" class="text-xs text-gray-500">
-                    Belum punya akun? 
-                    <button onclick="toggleModalAuthMode(true)" class="text-[#146438] font-bold hover:underline">Daftar Sekarang</button>
-                </p>
+            <!-- Video Terbaru -->
+            <section class="bg-slate-50 py-16">
+              <div class="max-w-7xl mx-auto px-6 space-y-6">
+                <div>
+                  <h2 class="text-3xl font-bold text-[#0B1F3A]">Video Terbaru Kami</h2>
+                  <p class="text-sm text-slate-500 mt-2 max-w-2xl">
+                    Saksikan berbagai aktivitas, dokumentasi, dan perjalanan kebaikan yang kami bagikan melalui media sosial resmi Lembaga Infaq Nurul Hayah.
+                  </p>
+                </div>
+                <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center space-y-2">
+                  <i data-lucide="video" class="w-8 h-8 text-slate-400 mx-auto"></i>
+                  <p class="font-bold text-slate-700 text-sm">Belum ada video yang ditambahkan</p>
+                  <p class="text-xs text-slate-500">Video terbaru dari media sosial resmi akan tampil di sini.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Dampak Kebaikan -->
+            <section class="max-w-7xl mx-auto px-6 py-16">
+              <div class="bg-gradient-to-br from-[#0E5A46] via-[#0B4636] to-[#1E4F3D] border border-[#C59B27]/30 rounded-3xl p-8 lg:p-12 text-white shadow-xl">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                  <h2 class="text-3xl font-bold">Jejak Amanah Bersama</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                  ${['Penerima Manfaat', 'Jumlah Program', 'Jumlah Donatur', 'Kegiatan Sosial'].map((label) => `
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                      <div class="text-3xl font-extrabold text-[#E2C266]">-</div>
+                      <div class="text-xs text-emerald-100 mt-1">${label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+
+            <!-- Berita -->
+            <section class="max-w-7xl mx-auto px-6 py-12 space-y-8">
+              <div class="flex items-end justify-between">
+                <h2 class="text-3xl font-bold text-[#0B1F3A]">Berita & Artikel</h2>
+                <button onclick="navigateTo('berita')" class="text-sm font-bold text-[#0B1F3A] hover:text-[#C59B27]">Semua Berita</button>
+              </div>
+              <div class="grid md:grid-cols-2 gap-6">
+                ${ARTICLES.map((art) => `
+                  <div onclick="navigateTo('berita-detail', { articleId: ${art.id} })" class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer flex flex-col sm:flex-row">
+                    <img src="${art.image}" alt="${art.title}" class="sm:w-48 h-48 sm:h-auto object-cover" />
+                    <div class="p-6 flex flex-col justify-center space-y-2">
+                      <h3 class="font-bold text-[#0B1F3A] leading-snug">${art.title}</h3>
+                      <p class="text-xs text-slate-500">${art.date} • ${art.author}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="max-w-7xl mx-auto px-6 py-16">
+              <div class="bg-[#FAF8F3] border border-[#C59B27]/30 rounded-3xl p-10 lg:p-14 text-center space-y-5">
+                <h2 class="text-2xl lg:text-4xl font-bold text-[#0E5A46]">
+                  Kebaikan yang Kamu Titipkan, Menjadi Harapan bagi Mereka.
+                </h2>
+                <button onclick="navigateTo('infaq')" class="px-8 py-4 rounded-full bg-[#0E5A46] hover:bg-[#0B4636] text-white font-bold text-sm shadow-lg inline-flex items-center gap-2">
+                  Tunaikan Infaq Sekarang <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266]"></i>
+                </button>
+              </div>
+            </section>
+          </div>
+        `;
+      } else if (state.currentPage === 'tentang') {
+        const sec = state.aboutSection;
+        let inner = '';
+        if (sec === 'about' || sec === 'sejarah') {
+          inner = `
+            <div class="space-y-6">
+              <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-[#0B1F3A]">About Us</h2>
+                <p class="text-slate-600 leading-relaxed text-sm">Lembaga Infaq Nurul Hayah berdiri atas arahan dan bimbingan pengasuh Pondok Pesantren Nurul Hayah, <strong>Dr. KH. Ja'far Ath-Thayyar, Lc., M.A.</strong></p>
+                <p class="text-slate-600 leading-relaxed text-sm">Kami hadir sebagai penggerak sosial skala nasional yang berfokus pada penghimpunan dan penyaluran infaq untuk pembangunan infrastruktur pendidikan Islam serta pemberdayaan kesejahteraan umat.</p>
+                <p class="text-slate-600 leading-relaxed text-sm">Kami percaya bahwa pendidikan adalah kunci utama untuk mencetak generasi muslim yang mandiri, berdaya saing, dan berakhlak mulia.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-[#0E5A46] via-[#0B4636] to-[#1E4F3D] border border-[#C59B27]/40 text-white text-center space-y-2 shadow-lg">
+                <h3 class="font-bold text-base text-[#E2C266]">Nilai Utama Kami</h3>
+                <p class="text-sm font-semibold">${OFFICIAL_INFO.tagline}</p>
+                <p class="text-xs text-emerald-100 italic">“${OFFICIAL_INFO.motto}”</p>
+              </div>
             </div>
-        </div>
-    </div>
-
-    <script>
-        const OFFICIAL_LOGO = "https://www.upload.ee/image/19930797/Primary_Logo_1.jpg";
-
-        const initialDB = {
-            settings: {
-                siteName: "Lembaga Infaq Nurul Hayah",
-                siteLogo: OFFICIAL_LOGO,
-                phone: "+6282333362299",
-                isLocked: false,
-                lockMessage: "Website sedang dalam pemeliharaan sistem. Silakan kembali beberapa saat lagi.",
-                disableDonations: false,
-                socials: {
-                    whatsapp: "https://wa.me/6282333362299",
-                    instagram: "https://www.instagram.com/lembagainfaqnurulhayah",
-                    youtube: "https://youtube.com",
-                    tiktok: "https://tiktok.com",
-                    facebook: "https://facebook.com"
-                },
-                aboutText: "Lembaga Infaq NUHA hadir untuk berkhidmat dalam rangka membantu kesejahteraan dan kemandirian umat; mengangkat harkat sosial dengan mendayagunakan dana Zakat, Infaq, Sedekah (ZIS), CSR, serta Dana Sosial Keagamaan Lainnya (DSKL) sesuai regulasi dan ketentuan syariah.",
-                visiText: "Menjadi Lembaga Infaq terdepan dalam mewujudkan kesejahteraan sosial dan pendidikan yang merata, berkualitas, dan berkelanjutan bagi masyarakat kurang mampu.",
-                misiText: "• Akses Pendidikan Layak bagi anak yatim & dhuafa\n• Pengembangan Fasilitas Sekolah & Asrama\n• Inovasi Keterampilan & Teknologi Santri\n• Pengelolaan Akuntabel & Transparan"
-            },
-            paymentMethods: [],
-            pengurusList: [],
-            stats: { totalInfaq: 0, totalDonatur: 0 },
-            heroSlides: [],
-            gallery: [],
-            infaqCategories: [
-                { id: 'yatim', name: 'Infaq Anak Yatim', icon: 'heart' },
-                { id: 'dakwah', name: 'Infaq Dakwah & Kemanusiaan', icon: 'book-open' },
-                { id: 'ekonomi', name: 'Infaq Ekonomi', icon: 'trending-up' },
-                { id: 'jumat', name: 'Infaq Jumat Berkah', icon: 'sun' },
-                { id: 'kesehatan', name: 'Infaq Kesehatan', icon: 'activity' },
-                { id: 'lingkungan', name: 'Infaq Lingkungan', icon: 'trees' },
-                { id: 'pendidikan', name: 'Infaq Pendidikan', icon: 'graduation-cap' },
-                { id: 'subuh', name: 'Infaq Subuh', icon: 'sunrise' },
-                { id: 'umum', name: 'Infaq Umum', icon: 'coins' }
-            ],
-            programs: [],
-            news: [],
-            pendingConfirmations: [],
-            blockedIPs: [],
-            logs: []
-        };
-
-        window.initialDB = initialDB;
-        let DB = JSON.parse(localStorage.getItem('NUHA_DATABASE')) || initialDB;
-        window.DB = DB;
-
-        function saveDB() {
-            localStorage.setItem('NUHA_DATABASE', JSON.stringify(DB));
-            if (typeof window.saveDBToFirebase === 'function') {
-                window.saveDBToFirebase();
-            }
-        }
-
-        let state = {
-            currentTab: 'home',
-            selectedCategorySlug: 'Infaq-Umum',
-            isDarkMode: localStorage.getItem('NUHA_THEME') === 'dark',
-            selectedQuickPaymentId: null,
-            selectedFormPaymentId: null
-        };
-
-        let currentProgramIndex = 0;
-        let programAutoSlideInterval = null;
-        let isProgramPaused = false;
-        let currentHeroSlideIndex = 0;
-
-        function formatNumberInput(inputEl) {
-            let val = inputEl.value.replace(/\D/g, '');
-            if (!val) {
-                inputEl.value = '';
-                return;
-            }
-            inputEl.value = new Intl.NumberFormat('id-ID').format(parseInt(val, 10));
-        }
-
-        function parseFormattedNumber(strVal) {
-            if (!strVal) return 0;
-            return parseFloat(String(strVal).replace(/\./g, '').replace(/,/g, '')) || 0;
-        }
-
-        function startProgramAutoSlide() {
-            if (programAutoSlideInterval) clearInterval(programAutoSlideInterval);
-            programAutoSlideInterval = setInterval(() => {
-                if (!isProgramPaused) {
-                    moveProgramSlide(1, false);
-                }
-            }, 3500);
-        }
-
-        function pauseProgramAutoSlide() { isProgramPaused = true; }
-        function resumeProgramAutoSlide() { isProgramPaused = false; }
-
-        function moveProgramSlide(direction, isUserClick = true) {
-            const track = document.getElementById('program-card-track');
-            if (!track) return;
-            const totalItems = DB.programs ? DB.programs.length : 0;
-            if (totalItems === 0) return;
-
-            if (isUserClick) {
-                pauseProgramAutoSlide();
-                setTimeout(() => { resumeProgramAutoSlide(); }, 4000);
-            }
-
-            currentProgramIndex += direction;
-            if (currentProgramIndex >= totalItems) {
-                currentProgramIndex = 0;
-            } else if (currentProgramIndex < 0) {
-                currentProgramIndex = totalItems - 1;
-            }
-
-            const cardWidthWithGap = 344;
-            track.style.transform = `translateX(-${currentProgramIndex * cardWidthWithGap}px)`;
-        }
-
-        function getProgramRaisedAmount(prog) {
-            if (!prog) return 0;
-            if (prog.calcMode === 'manual') {
-                return prog.terkumpulManual !== undefined ? prog.terkumpulManual : (prog.terkumpul || 0);
-            }
-            const autoAmount = (DB.pendingConfirmations || [])
-                .filter(c => c.status && c.status.includes('Berhasil') && (c.programId === prog.id || (c.trxCode && c.trxCode.includes(prog.id))))
-                .reduce((sum, c) => sum + (c.amount || 0), prog.terkumpulAwal || 0);
-            
-            return autoAmount || prog.terkumpul || 0;
-        }
-
-        function formatRupiah(number) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number || 0);
-        }
-
-        function applyTheme() {
-            if (state.isDarkMode) {
-                document.body.classList.add('dark-mode');
-            } else {
-                document.body.classList.remove('dark-mode');
-            }
-        }
-
-        function toggleTheme() {
-            state.isDarkMode = !state.isDarkMode;
-            localStorage.setItem('NUHA_THEME', state.isDarkMode ? 'dark' : 'light');
-            renderApp();
-        }
-
-        function renderBreadcrumbs() {
-            const crumbsMap = {
-                'home': [],
-                'about': [{ name: 'Profil', tab: 'about' }, { name: 'Tentang LINUHA' }],
-                'visi-misi': [{ name: 'Profil', tab: 'about' }, { name: 'Visi & Misi' }],
-                'pengurus': [{ name: 'Profil', tab: 'about' }, { name: 'Manajemen Eksekutif' }],
-                'program': [{ name: 'Program', tab: 'program' }, { name: 'Daftar Program' }],
-                'galeri': [{ name: 'Publikasi', tab: 'galeri' }, { name: 'Galeri LINUHA' }],
-                'berita': [{ name: 'Publikasi', tab: 'berita' }, { name: 'Berita & Kegiatan' }],
-                'checkout': [{ name: 'Infaq', tab: 'checkout' }, { name: 'Form Infaq' }],
-                'konfirmasi-donasi': [{ name: 'Infaq', tab: 'checkout' }, { name: 'Konfirmasi Donasi' }]
-            };
-
-            const crumbs = crumbsMap[state.currentTab];
-            if (!crumbs || crumbs.length === 0) return '';
-
-            const crumbContainer = document.createElement('div');
-            crumbContainer.className = "bg-gray-50/70 border-b border-gray-100 py-3 font-sans";
-            crumbContainer.innerHTML = `
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center space-x-2 text-xs text-gray-500 font-medium">
-                        <button onclick="navigateTo('home')" class="hover:text-nuha-primary flex items-center gap-1">
-                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                        </button>
-                        ${crumbs.map(c => `
-                            <span class="text-gray-300">&rsaquo;</span>
-                            ${c.tab ? `<button onclick="navigateTo('${c.tab}')" class="hover:text-nuha-primary">${c.name}</button>` : `<span class="text-gray-900 font-bold">${c.name}</span>`}
-                        `).join('')}
-                    </div>
+          `;
+        } else if (sec === 'visi-misi') {
+          inner = `
+            <div class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-[#FAF8F3] space-y-2">
+                  <h3 class="font-bold text-lg text-[#0E5A46]">Visi Kami</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">Menjadi Lembaga Infaq terdepan dalam mewujudkan kesejahteraan sosial dan pendidikan yang merata, berkualitas, dan berkelanjutan bagi masyarakat kurang mampu.</p>
                 </div>
-            `;
-            return crumbContainer;
-        }
-
-        function renderApp() {
-            applyTheme();
-            const root = document.getElementById('app-root');
-            root.innerHTML = '';
-            document.title = DB.settings.siteName || "Lembaga Infaq Nurul Hayah";
-
-            if (DB.settings.isLocked) {
-                root.appendChild(renderLockedWebsiteView());
-                return;
-            }
-
-            const wrapper = document.createElement('div');
-            wrapper.className = "flex flex-col min-h-screen justify-between";
-            
-            wrapper.appendChild(renderPublicNavbar());
-
-            const breadcrumbEl = renderBreadcrumbs();
-            if (breadcrumbEl) wrapper.appendChild(breadcrumbEl);
-
-            const mainContent = document.createElement('main');
-            mainContent.className = "flex-grow";
-
-            switch(state.currentTab) {
-                case 'home': mainContent.appendChild(renderHomepage()); break;
-                case 'about': mainContent.appendChild(renderAboutPage()); break;
-                case 'visi-misi': mainContent.appendChild(renderVisiMisiPage()); break;
-                case 'pengurus': mainContent.appendChild(renderPengurusPage()); break;
-                case 'program': mainContent.appendChild(renderProgramPage()); break;
-                case 'galeri': mainContent.appendChild(renderGaleriPage()); break;
-                case 'berita': mainContent.appendChild(renderBeritaPage()); break;
-                case 'infak': 
-                case 'checkout': mainContent.appendChild(renderInfakCheckoutPage()); break;
-                case 'konfirmasi-donasi': mainContent.appendChild(renderKonfirmasiDonasiPage()); break;
-                default: mainContent.appendChild(renderHomepage());
-            }
-
-            wrapper.appendChild(mainContent);
-            wrapper.appendChild(renderPublicFooter());
-
-            root.appendChild(wrapper);
-
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function renderLockedWebsiteView() {
-            const container = document.createElement('div');
-            container.className = "w-full min-h-screen bg-emerald-950 text-white flex flex-col items-center justify-center p-6 text-center font-sans";
-            container.innerHTML = `
-                <div class="max-w-md w-full bg-emerald-900/40 border border-emerald-800 p-8 rounded-3xl space-y-4 backdrop-blur-md shadow-2xl">
-                    <div class="w-16 h-16 bg-emerald-800/80 rounded-2xl flex items-center justify-center mx-auto text-amber-400">
-                        <i data-lucide="lock" class="w-8 h-8"></i>
-                    </div>
-                    <img src="${DB.settings.siteLogo || OFFICIAL_LOGO}" class="h-12 mx-auto object-contain bg-white p-1 rounded-xl">
-                    <h2 class="text-2xl font-bold font-poppins">${DB.settings.siteName || 'Lembaga Infaq NUHA'}</h2>
-                    <p class="text-xs text-emerald-200 leading-relaxed">${DB.settings.lockMessage}</p>
+                <div class="p-6 rounded-2xl bg-slate-50 space-y-3">
+                  <h3 class="font-bold text-lg text-[#0E5A46]">Misi & Fokus Gerakan</h3>
+                  <ul class="text-sm text-slate-600 list-disc pl-5 space-y-2 leading-relaxed">
+                    <li><strong>Akses Pendidikan Layak:</strong> Menjamin anak-anak yatim dan dhuafa mendapatkan fasilitas belajar, buku, dan seragam gratis.</li>
+                    <li><strong>Pengembangan Fasilitas:</strong> Membangun dan merenovasi sekolah, asrama, serta fasilitas pendukung pembelajaran.</li>
+                    <li><strong>Inovasi & Keterampilan:</strong> Mengembangkan akses teknologi digital dan pelatihan kerja bagi generasi muda.</li>
+                    <li><strong>Pengelolaan Akuntabel:</strong> Menjaga kepercayaan donatur melalui tata kelola dana yang transparan dan profesional.</li>
+                  </ul>
                 </div>
-            `;
-            return container;
+              </div>
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-[#0E5A46] via-[#0B4636] to-[#1E4F3D] border border-[#C59B27]/40 text-white text-center space-y-2 shadow-lg">
+                <h3 class="font-bold text-base text-[#E2C266]">Nilai Utama Kami</h3>
+                <p class="text-sm font-semibold">${OFFICIAL_INFO.tagline}</p>
+                <p class="text-xs text-emerald-100 italic">“${OFFICIAL_INFO.motto}”</p>
+              </div>
+            </div>
+          `;
+        } else if (sec === 'struktur') {
+          inner = `
+            <div class="space-y-4">
+              <h2 class="text-2xl font-bold text-[#0B1F3A]">Struktur Organisasi</h2>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${['Pembina', 'Pengawas', 'Ketua', 'Sekretaris', 'Bendahara', 'Divisi Program & Penyaluran'].map((role) => `
+                  <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50 text-center">
+                    <div class="text-xs font-bold uppercase text-[#C59B27]">${role}</div>
+                    <div class="text-sm text-slate-500 mt-1">(Belum diisi)</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (sec === 'kantor') {
+          inner = `
+            <div class="space-y-5">
+              <h2 class="text-2xl font-bold text-[#0B1F3A]">Kantor Layanan</h2>
+              <div class="space-y-2">
+                <p class="text-sm text-slate-600 flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#C59B27] mt-0.5 shrink-0"></i> ${OFFICIAL_INFO.address}</p>
+                <p class="text-sm text-slate-600 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-[#C59B27] shrink-0"></i> ${OFFICIAL_INFO.hours}</p>
+              </div>
+              <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                <iframe
+                  title="Peta Kantor Layanan Lembaga Infaq Nurul Hayah"
+                  src="https://maps.google.com/maps?q=Jl.%20Lingkar%20Provinsi%20No.07,%20Bulakelor,%20Ketanggungan,%20Brebes&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          `;
+        } else if (sec === 'rekening') {
+          inner = `
+            <div class="bg-gradient-to-br from-[#0E5A46] via-[#0B4636] to-[#1E4F3D] border border-[#C59B27]/40 text-white p-8 rounded-2xl space-y-4 shadow-lg">
+              <h3 class="text-xl font-bold">${OFFICIAL_INFO.bankName}</h3>
+              <p class="text-3xl font-mono font-bold tracking-wider text-[#E2C266]">${OFFICIAL_INFO.accountNumber}</p>
+              <p class="text-sm text-emerald-100">a.n. ${OFFICIAL_INFO.accountName}</p>
+              <button onclick="copyText('${OFFICIAL_INFO.accountNumber}', 'Nomor rekening BSI')" class="px-5 py-2.5 rounded-xl bg-[#C59B27] hover:bg-[#b0881f] text-[#093D2F] font-bold text-xs inline-flex items-center gap-2 transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i> Salin Nomor Rekening
+              </button>
+            </div>
+          `;
+        } else {
+          inner = `
+            <div class="space-y-2">
+              <h2 class="text-2xl font-bold text-[#0B1F3A]">Legalitas Lembaga</h2>
+              <p class="text-sm text-slate-500">Dokumen legalitas resmi lembaga akan ditampilkan di halaman ini.</p>
+            </div>
+          `;
         }
 
-        function renderPublicNavbar() {
-            const nav = document.createElement('nav');
-            nav.className = "sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm font-sans";
-            const logo = DB.settings.siteLogo || OFFICIAL_LOGO;
-            const progs = DB.programs || [];
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-5xl mx-auto px-6 space-y-8">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0B1F3A]">Tentang ${OFFICIAL_INFO.name}</h1>
+            </div>
+            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm space-y-6">${inner}</div>
+          </div>
+        `;
+      } else if (state.currentPage === 'program') {
+        const filtered = state.programFilter === 'Semua Program'
+          ? PROGRAMS
+          : PROGRAMS.filter((p) => p.category === state.programFilter);
 
-            nav.innerHTML = `
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex justify-between h-24 items-center">
-                        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
-                            <img src="${logo}" class="h-14 sm:h-16 md:h-18 w-auto object-contain transition-all duration-300">
-                        </div>
-
-                        <!-- NAVBAR DROPDOWN RAPIH -->
-                        <div class="hidden lg:flex items-center space-x-6 font-medium text-xs sm:text-sm text-gray-700">
-                            
-                            <!-- 1. PROFIL DROPDOWN -->
-                            <div class="relative group py-6">
-                                <button class="flex items-center gap-1.5 hover:text-nuha-primary py-1 font-semibold transition">
-                                    <span>Profil</span>
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:rotate-180 transition-transform duration-200"></i>
-                                </button>
-                                <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 space-y-1 z-50">
-                                    <button onclick="navigateTo('about')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Tentang LINUHA</button>
-                                    <button onclick="navigateTo('visi-misi')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Visi & Misi</button>
-                                    <button onclick="navigateTo('pengurus')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Susunan Pengurus</button>
-                                </div>
-                            </div>
-
-                            <!-- 2. PILAR PROGRAM DROPDOWN -->
-                            <div class="relative group py-6">
-                                <button class="flex items-center gap-1.5 hover:text-nuha-primary py-1 font-semibold transition">
-                                    <span>Pilar Program</span>
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:rotate-180 transition-transform duration-200"></i>
-                                </button>
-                                <div class="absolute left-0 top-full hidden group-hover:block w-60 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 space-y-1 z-50 max-h-80 overflow-y-auto">
-                                    <button onclick="navigateTo('program')" class="w-full text-left px-4 py-2 text-xs text-nuha-primary font-bold bg-emerald-50/50 border-b border-gray-100">Lihat Semua Program LINUHA &rarr;</button>
-                                    ${progs.length > 0 ? progs.map(prog => `
-                                        <button onclick="openInfakCheckout('${prog.judul}')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium truncate block" title="${prog.judul}">
-                                            ${prog.judul}
-                                        </button>
-                                    `).join('') : `
-                                        <button onclick="openInfakCheckout('Infaq Pendidikan')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Program Pendidikan</button>
-                                        <button onclick="openInfakCheckout('Infaq Dakwah')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Program Dakwah & Kemanusiaan</button>
-                                        <button onclick="openInfakCheckout('Infaq Anak Yatim')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Program Santunan Yatim</button>
-                                    `}
-                                </div>
-                            </div>
-
-                            <!-- 3. ZISWAF DROPDOWN -->
-                            <div class="relative group py-6">
-                                <button class="flex items-center gap-1.5 hover:text-nuha-primary py-1 font-semibold transition">
-                                    <span>Ziswaf</span>
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:rotate-180 transition-transform duration-200"></i>
-                                </button>
-                                <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 space-y-1 z-50">
-                                    <button onclick="navigateTo('checkout')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Form Infaq Online</button>
-                                    <button onclick="openQuickInfakModal()" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Quick Infaq Instant</button>
-                                </div>
-                            </div>
-
-                            <!-- 4. BERITA -->
-                            <button onclick="navigateTo('berita')" class="hover:text-nuha-primary font-semibold py-6">Berita</button>
-
-                            <!-- 5. LAYANAN DROPDOWN -->
-                            <div class="relative group py-6">
-                                <button class="flex items-center gap-1.5 hover:text-nuha-primary py-1 font-semibold transition">
-                                    <span>Layanan</span>
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:rotate-180 transition-transform duration-200"></i>
-                                </button>
-                                <div class="absolute left-0 top-full hidden group-hover:block w-52 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 space-y-1 z-50">
-                                    <button onclick="navigateTo('konfirmasi-donasi')" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Konfirmasi Donasi</button>
-                                    <button onclick="openQuickInfakModal()" class="w-full text-left px-4 py-2 text-xs text-gray-700 hover:bg-emerald-50 hover:text-nuha-primary font-medium">Layanan Quick Infaq</button>
-                                </div>
-                            </div>
-
-                            <!-- 6. EDUKASI -->
-                            <button onclick="navigateTo('galeri')" class="hover:text-nuha-primary font-semibold py-6">Edukasi</button>
-                        </div>
-
-                        <div class="flex items-center space-x-3">
-                            <button onclick="toggleTheme()" class="p-2.5 rounded-xl border border-gray-200 hover:bg-gray-100">
-                                <i data-lucide="${state.isDarkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="openLoginModal()" class="btn-shimmer px-6 py-2.5 text-sm font-bold text-white bg-[#146438] hover:bg-[#0f4e2b] rounded-full transition shadow-md">
-                                Masuk
-                            </button>
-                        </div>
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-7xl mx-auto px-6 space-y-8">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0B1F3A]">Daftar Program Infaq</h1>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${PROGRAM_CATEGORIES.map((cat) => `
+                <button onclick="navigateTo('program', { programFilter: '${cat}' })" class="px-4 py-2 rounded-full text-xs font-bold transition-colors ${state.programFilter === cat ? 'bg-[#0E5A46] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map((prog) => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                  <img src="${prog.images[0]}" alt="${prog.title}" class="h-48 w-full object-cover object-center" />
+                  <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                      <h3 class="text-lg font-bold text-[#0E5A46]">${prog.title}</h3>
+                      <p class="text-xs text-slate-600 mt-2">${prog.desc}</p>
                     </div>
+                    <div class="flex gap-2">
+                      <button onclick="navigateTo('program-detail', { programId: ${prog.id} })" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-[#0E5A46] text-xs font-bold">Detail</button>
+                      <button onclick="navigateTo('infaq', { infaqProgramId: ${prog.id} })" class="flex-1 py-2.5 rounded-xl bg-[#0E5A46] hover:bg-[#0B4636] text-white text-xs font-bold transition-colors">Infaq</button>
+                    </div>
+                  </div>
                 </div>
-            `;
-            return nav;
-        }
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.currentPage === 'program-detail') {
+        const prog = state.selectedProgram || PROGRAMS[0];
+        const activePhoto = prog.images[state.activeProgramPhotoIdx] || prog.images[0];
 
-        function renderHomepage() {
-            const container = document.createElement('div');
-            container.className = "bg-white space-y-12 pb-16 font-sans overflow-hidden";
-
-            const slides = DB.heroSlides || [];
-            const hasSlides = slides.length > 0;
-            const currentSlide = hasSlides ? slides[currentHeroSlideIndex] : null;
-
-            container.innerHTML = `
-                <!-- HERO SLIDE HEADER -->
-                <section class="relative bg-gray-900 text-white w-full h-[320px] sm:h-[400px] flex items-center overflow-hidden">
-                    ${hasSlides && currentSlide ? `
-                        <div class="absolute inset-0 bg-cover bg-center transition-all duration-700" style="background-image: url('${currentSlide.foto}');"></div>
-                        <div class="absolute inset-0 bg-gradient-to-r from-gray-950/80 via-gray-950/50 to-transparent"></div>
-                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-                            <div class="max-w-2xl space-y-3">
-                                <h1 class="text-2xl sm:text-4xl font-bold font-poppins">${currentSlide.judul}</h1>
-                                <p class="text-xs sm:text-sm text-gray-100">${currentSlide.subjudul || ''}</p>
-                            </div>
-                        </div>
-                    ` : `
-                        <div class="absolute inset-0 bg-gradient-to-br from-[#0f4e2b] to-[#146438]"></div>
-                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 text-center">
-                            <h1 class="text-2xl sm:text-4xl font-bold font-poppins">${DB.settings.siteName}</h1>
-                            <p class="text-xs sm:text-sm text-emerald-100 mt-2">Mari raih keberkahan bersama Lembaga Infaq Nurul Hayah.</p>
-                        </div>
-                    `}
-                </section>
-
-                <!-- PERUNTUKAN INFAQ -->
-                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-4">
-                    <div class="text-center">
-                        <h2 class="text-2xl sm:text-3xl font-bold font-poppins text-gray-900">Pilih Peruntukan Infaq</h2>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-                        ${(DB.infaqCategories||[]).map(cat => `
-                            <div onclick="openInfakCheckout('${cat.name}')" class="p-5 border border-gray-100 rounded-3xl bg-white hover:border-nuha-primary transition cursor-pointer space-y-3 shadow-xs hover:shadow-md">
-                                <i data-lucide="${cat.icon}" class="w-6 h-6 text-nuha-primary"></i>
-                                <h3 class="font-bold text-xs sm:text-sm text-gray-900">${cat.name}</h3>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- PROGRAM LINUHA (CAROUSEL SLIDER) -->
-                <section class="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex justify-between items-center">
-                        <h2 class="text-2xl sm:text-3xl font-bold font-poppins text-gray-900">Program LINUHA</h2>
-                        ${(DB.programs||[]).length > 0 ? `
-                            <div class="flex items-center gap-2" onmouseenter="pauseProgramAutoSlide()" onmouseleave="resumeProgramAutoSlide()">
-                                <button onclick="moveProgramSlide(-1)" class="w-10 h-10 rounded-full border border-gray-200 bg-white hover:bg-emerald-50 flex items-center justify-center shadow-xs">
-                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                                </button>
-                                <button onclick="moveProgramSlide(1)" class="w-10 h-10 rounded-full border border-gray-200 bg-white hover:bg-emerald-50 flex items-center justify-center shadow-xs">
-                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    ${(DB.programs||[]).length === 0 ? `
-                        <div class="p-12 text-center border-2 border-dashed border-gray-200 rounded-3xl bg-gray-50/50">
-                            <i data-lucide="folder-open" class="w-12 h-12 mx-auto text-gray-300"></i>
-                            <p class="text-sm font-semibold text-gray-500 mt-2">Belum ada program LINUHA yang diterbitkan.</p>
-                            <p class="text-xs text-gray-400">Silakan tambahkan program melalui CMS Panel Admin.</p>
-                        </div>
-                    ` : `
-                        <div class="relative w-full overflow-hidden py-2" onmouseenter="pauseProgramAutoSlide()" onmouseleave="resumeProgramAutoSlide()">
-                            <div id="program-card-track" class="program-card-track">
-                                ${DB.programs.map(prog => {
-                                    const amount = getProgramRaisedAmount(prog);
-                                    const pct = Math.min(100, Math.round((amount / (prog.target||1))*100));
-                                    return `
-                                        <div class="w-[320px] shrink-0 border border-gray-100 rounded-3xl overflow-hidden bg-white shadow-sm flex flex-col justify-between">
-                                            <img src="${prog.foto || 'https://placehold.co/600x400/286B56/FFFFFF?text=Program+NUHA'}" class="h-44 w-full object-cover">
-                                            <div class="p-6 space-y-4">
-                                                <span class="text-xs font-bold text-nuha-primary block">${prog.kategori || 'Program'}</span>
-                                                <h3 class="font-bold text-base text-gray-900 line-clamp-1">${prog.judul}</h3>
-                                                <div class="space-y-1">
-                                                    <div class="flex justify-between text-xs font-semibold">
-                                                        <span>Terkumpul: ${formatRupiah(amount)}</span>
-                                                        <span>Target: ${formatRupiah(prog.target)}</span>
-                                                    </div>
-                                                    <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
-                                                        <div class="bg-nuha-primary h-full" style="width: ${pct}%"></div>
-                                                    </div>
-                                                </div>
-                                                <button onclick="openInfakCheckout('${prog.judul}')" class="btn-shimmer w-full py-2.5 bg-nuha-primary text-white font-bold text-xs rounded-xl hover:bg-nuha-dark">Infaq Sekarang &rarr;</button>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    `}
-                </section>
-
-                <!-- GALERI LINUHA HOMEPAGE PREVIEW -->
-                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                    <div class="flex justify-between items-center">
-                        <h2 class="text-2xl sm:text-3xl font-bold font-poppins text-gray-900">Galeri LINUHA</h2>
-                        ${(DB.gallery||[]).length > 0 ? `<button onclick="navigateTo('galeri')" class="text-xs font-bold text-nuha-primary hover:underline">Lihat Semua Galeri &rarr;</button>` : ''}
-                    </div>
-
-                    ${(DB.gallery||[]).length === 0 ? `
-                        <div class="p-8 text-center border border-gray-100 rounded-3xl bg-gray-50/50">
-                            <p class="text-xs text-gray-400">Belum ada foto galeri.</p>
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            ${DB.gallery.slice(0, 3).map(item => `
-                                <div class="border border-gray-100 rounded-3xl overflow-hidden bg-white shadow-sm space-y-3 p-3">
-                                    <img src="${item.foto}" class="h-48 w-full object-cover rounded-2xl">
-                                    <div class="px-2 pb-2">
-                                        <h3 class="font-bold text-sm text-gray-900">${item.judul}</h3>
-                                        <span class="text-[10px] text-gray-400 block mt-1">${item.tanggal || ''}</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `}
-                </section>
-
-                <!-- BERITA HOMEPAGE PREVIEW -->
-                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                    <div class="flex justify-between items-center">
-                        <h2 class="text-2xl sm:text-3xl font-bold font-poppins text-gray-900">Berita & Penyaluran</h2>
-                        ${(DB.news||[]).length > 0 ? `<button onclick="navigateTo('berita')" class="text-xs font-bold text-nuha-primary hover:underline">Lihat Semua Berita &rarr;</button>` : ''}
-                    </div>
-
-                    ${(DB.news||[]).length === 0 ? `
-                        <div class="p-8 text-center border border-gray-100 rounded-3xl bg-gray-50/50">
-                            <p class="text-xs text-gray-400">Belum ada Berita atau Kegiatan diterbitkan.</p>
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            ${DB.news.slice(0, 2).map(n => `
-                                <div class="border border-gray-100 rounded-3xl overflow-hidden bg-white shadow-sm p-6 space-y-3">
-                                    <img src="${n.foto}" class="h-48 w-full object-cover rounded-2xl">
-                                    <span class="text-[10px] text-gray-400 block">${n.tanggal || ''}</span>
-                                    <h3 class="font-bold text-base text-gray-900">${n.judul}</h3>
-                                    <p class="text-xs text-gray-600 line-clamp-2">${n.ringkasan || ''}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `}
-                </section>
-            `;
-
-            if ((DB.programs||[]).length > 0) {
-                setTimeout(() => { startProgramAutoSlide(); }, 100);
-            }
-            return container;
-        }
-
-        function renderAboutPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            container.innerHTML = `
-                <div class="max-w-4xl mx-auto px-4 space-y-6">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Tentang LINUHA</h1>
-                    <div class="p-8 border border-gray-100 rounded-3xl bg-white shadow-sm space-y-4">
-                        <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">${DB.settings.aboutText}</p>
-                    </div>
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-4xl mx-auto px-6 space-y-6">
+            <button onclick="navigateTo('program')" class="inline-flex items-center gap-2 text-sm font-bold text-[#0E5A46] hover:text-[#C59B27] transition-colors">
+              <i data-lucide="arrow-right" class="w-4 h-4 rotate-180"></i> Kembali ke Daftar Program
+            </button>
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+              <div class="h-64 sm:h-96 w-full overflow-hidden bg-slate-100">
+                <img src="${activePhoto}" alt="${prog.title}" class="w-full h-full object-cover object-center transition-all duration-300" />
+              </div>
+              ${prog.images.length > 1 ? `
+                <div class="px-6 sm:px-10 pt-5 flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar">
+                  ${prog.images.map((url, idx) => `
+                    <button type="button" onclick="setProgramPhoto(${idx})" class="w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${state.activeProgramPhotoIdx === idx ? 'border-[#C59B27] ring-2 ring-[#C59B27]/25' : 'border-transparent opacity-70 hover:opacity-100'}">
+                      <img src="${url}" alt="Angle ${idx + 1}" class="w-full h-full object-cover object-center" />
+                    </button>
+                  `).join('')}
                 </div>
-            `;
-            return container;
-        }
-
-        function renderVisiMisiPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            container.innerHTML = `
-                <div class="max-w-4xl mx-auto px-4 space-y-6">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Visi & Misi</h1>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="p-6 border border-emerald-100 rounded-3xl bg-emerald-50/50 space-y-2">
-                            <h3 class="font-bold text-nuha-primary text-base">Visi Kami</h3>
-                            <p class="text-xs text-gray-700 leading-relaxed">${DB.settings.visiText}</p>
-                        </div>
-                        <div class="p-6 border border-gray-100 rounded-3xl bg-white space-y-2">
-                            <h3 class="font-bold text-gray-900 text-base">Misi & Fokus Gerakan</h3>
-                            <p class="text-xs text-gray-700 whitespace-pre-line leading-relaxed">${DB.settings.misiText}</p>
-                        </div>
+              ` : ''}
+              <div class="p-6 sm:p-10 space-y-6">
+                <div class="space-y-2">
+                  <span class="text-xs font-bold text-[#B88F28]">${prog.category}</span>
+                  <h1 class="text-2xl sm:text-3xl font-bold text-[#0E5A46]">${prog.title}</h1>
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${prog.desc}</p>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#C59B27]/25 text-sm text-[#0E5A46]">
+                  <strong>Tujuan Program:</strong> ${prog.goal}
+                </div>
+                <div class="rounded-2xl bg-gradient-to-r from-[#093D2F] via-[#0E5A46] to-[#0B4636] text-white p-4 sm:p-5 border border-[#C59B27]/35 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div>
+                      <span class="text-emerald-200/80 block text-[11px]">Total Infaq Terkumpul</span>
+                      <span class="font-bold text-[#E2C266] text-base">-</span>
                     </div>
-                </div>
-            `;
-            return container;
-        }
-
-        function renderPengurusPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            const pengurus = DB.pengurusList || [];
-
-            container.innerHTML = `
-                <div class="max-w-5xl mx-auto px-4 space-y-8">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Susunan Pengurus</h1>
-                    ${pengurus.length === 0 ? `
-                        <div class="p-12 text-center border rounded-3xl bg-gray-50"><p class="text-xs text-gray-400">Data pengurus belum diisi.</p></div>
-                    ` : `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            ${pengurus.map(p => `
-                                <div class="p-6 border border-gray-100 rounded-3xl text-center space-y-3 bg-white shadow-xs">
-                                    ${p.foto ? `
-                                        <img src="${p.foto}" class="w-24 h-24 rounded-full object-cover mx-auto border-2 border-emerald-500">
-                                    ` : `
-                                        <div class="w-20 h-20 bg-emerald-100 text-nuha-primary rounded-full mx-auto flex items-center justify-center font-bold text-xl">${p.nama ? p.nama.substring(0,2) : 'PH'}</div>
-                                    `}
-                                    <h4 class="font-bold text-sm text-gray-900">${p.nama}</h4>
-                                    <span class="text-xs text-nuha-primary font-semibold block">${p.jabatan}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-            return container;
-        }
-
-        function renderProgramPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            const progs = DB.programs || [];
-
-            container.innerHTML = `
-                <div class="max-w-6xl mx-auto px-4 space-y-8">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Program LINUHA</h1>
-                    ${progs.length === 0 ? `
-                        <div class="p-12 text-center border-2 border-dashed rounded-3xl bg-gray-50"><p class="text-xs text-gray-400">Belum ada program LINUHA.</p></div>
-                    ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            ${progs.map(prog => {
-                                const amount = getProgramRaisedAmount(prog);
-                                const pct = Math.min(100, Math.round((amount / (prog.target||1))*100));
-                                return `
-                                    <div class="border border-gray-100 rounded-3xl overflow-hidden p-6 space-y-4 bg-white shadow-xs flex flex-col justify-between">
-                                        <div class="space-y-3">
-                                            <img src="${prog.foto || 'https://placehold.co/600x400/286B56/FFFFFF?text=Program'}" class="h-44 w-full object-cover rounded-2xl">
-                                            <span class="text-xs font-bold text-nuha-primary">${prog.kategori || 'Program'}</span>
-                                            <h3 class="font-bold text-base text-gray-900">${prog.judul}</h3>
-                                            <p class="text-xs text-gray-500 leading-relaxed">${prog.deskripsi || ''}</p>
-                                        </div>
-                                        <div class="space-y-3 pt-2">
-                                            <div class="space-y-1">
-                                                <div class="flex justify-between text-xs font-semibold">
-                                                    <span>Terkumpul: ${formatRupiah(amount)}</span>
-                                                    <span>Target: ${formatRupiah(prog.target)}</span>
-                                                </div>
-                                                <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
-                                                    <div class="bg-nuha-primary h-full" style="width: ${pct}%"></div>
-                                                </div>
-                                            </div>
-                                            <button onclick="openInfakCheckout('${prog.judul}')" class="btn-shimmer w-full py-2.5 bg-nuha-primary text-white rounded-xl font-bold text-xs hover:bg-nuha-dark">Infaq Sekarang &rarr;</button>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-            return container;
-        }
-
-        function renderGaleriPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            const items = DB.gallery || [];
-
-            container.innerHTML = `
-                <div class="max-w-6xl mx-auto px-4 space-y-8">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Galeri LINUHA</h1>
-                    ${items.length === 0 ? `
-                        <div class="p-12 text-center border-2 border-dashed rounded-3xl bg-gray-50"><p class="text-xs text-gray-400">Belum ada foto galeri.</p></div>
-                    ` : `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                            ${items.map(item => `
-                                <div class="border border-gray-100 rounded-3xl overflow-hidden p-3 bg-white shadow-xs space-y-3">
-                                    <img src="${item.foto}" class="h-52 w-full object-cover rounded-2xl">
-                                    <div class="px-2 pb-2">
-                                        <h3 class="font-bold text-sm text-gray-900">${item.judul}</h3>
-                                        <span class="text-[10px] text-gray-400 block mt-1">${item.tanggal || ''}</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-            return container;
-        }
-
-        function renderBeritaPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans";
-            const newsList = DB.news || [];
-
-            container.innerHTML = `
-                <div class="max-w-5xl mx-auto px-4 space-y-8">
-                    <h1 class="text-3xl font-bold font-poppins text-gray-900 text-center">Berita & Kegiatan</h1>
-                    ${newsList.length === 0 ? `
-                        <div class="p-12 text-center border-2 border-dashed rounded-3xl bg-gray-50"><p class="text-xs text-gray-400">Belum ada berita diterbitkan.</p></div>
-                    ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            ${newsList.map(n => `
-                                <div class="p-6 border border-gray-100 rounded-3xl bg-white shadow-xs space-y-3">
-                                    <img src="${n.foto || 'https://placehold.co/600x400/286B56/FFFFFF?text=Berita'}" class="h-48 w-full object-cover rounded-2xl">
-                                    <span class="text-[10px] text-gray-400 block">${n.tanggal || ''}</span>
-                                    <h3 class="font-bold text-lg text-gray-900">${n.judul}</h3>
-                                    <p class="text-xs text-gray-600 leading-relaxed">${n.ringkasan || ''}</p>
-                                    ${n.embedUrl ? `
-                                        <div class="pt-2">
-                                            <a href="${n.embedUrl}" target="_blank" class="text-xs font-bold text-nuha-primary hover:underline flex items-center gap-1">
-                                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Lihat Media Terkait
-                                            </a>
-                                        </div>
-                                    ` : ''}
-                                </div>
-                            `).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-            return container;
-        }
-
-        function renderInfakCheckoutPage() {
-            const container = document.createElement('div');
-            container.className = "py-12 bg-gray-50 font-sans min-h-[70vh] flex items-center";
-            const methods = (DB.paymentMethods || []).filter(m => m.active !== false);
-
-            if (!state.selectedFormPaymentId && methods.length > 0) {
-                state.selectedFormPaymentId = methods[0].id;
-            }
-
-            container.innerHTML = `
-                <div class="max-w-2xl mx-auto px-4 w-full space-y-6">
-                    <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm space-y-6">
-                        <div class="border-b pb-4">
-                            <h1 class="text-2xl font-bold text-gray-900">Form Infaq Online</h1>
-                            <p class="text-xs text-gray-500">Tunaikan infaq secara mudah dan amanah melalui Lembaga Infaq Nurul Hayah.</p>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div>
-                                <label class="text-xs font-bold text-gray-700 block mb-1">Nominal Infaq (Rp) <span class="text-rose-500">*</span></label>
-                                <input type="text" id="manual-checkout-amount" placeholder="Contoh: 50.000" oninput="formatNumberInput(this)" class="w-full p-3.5 border border-gray-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-nuha-primary focus:outline-none">
-                            </div>
-
-                            <div>
-                                <label class="text-xs font-bold text-gray-700 block mb-1">Nama Donatur / Pengirim</label>
-                                <input type="text" id="donor-name" placeholder="Nama Lengkap / Hamba Allah" class="w-full p-3.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-nuha-primary focus:outline-none">
-                            </div>
-
-                            <div>
-                                <label class="text-xs font-bold text-gray-700 block mb-2">Pilih Rekening Tujuan Transfer <span class="text-rose-500">*</span></label>
-                                <div class="space-y-2">
-                                    ${methods.length === 0 ? `<p class="text-xs text-gray-400 p-3 border rounded-xl bg-gray-50">Belum ada metode pembayaran dari admin.</p>` : methods.map(m => {
-                                        const isSelected = state.selectedFormPaymentId === m.id;
-                                        return `
-                                            <div onclick="selectFormPaymentMethod(${m.id})" class="p-4 border-2 rounded-2xl flex justify-between items-center cursor-pointer transition ${isSelected ? 'border-nuha-primary bg-emerald-50/60 shadow-xs' : 'border-gray-200 bg-gray-50/40 hover:border-gray-300'}">
-                                                <div class="flex items-center gap-3">
-                                                    <div class="w-5 h-5 rounded-full border-2 border-nuha-primary flex items-center justify-center shrink-0 ${isSelected ? 'bg-nuha-primary' : 'bg-white'}">
-                                                        ${isSelected ? `<i data-lucide="check" class="w-3 h-3 text-white"></i>` : ''}
-                                                    </div>
-                                                    <div>
-                                                        <h4 class="font-bold text-xs text-gray-900">${m.name}</h4>
-                                                        <p class="text-xs text-nuha-primary font-mono font-bold mt-0.5">${m.account}</p>
-                                                    </div>
-                                                </div>
-                                                ${m.qrImage ? `<a href="${m.qrImage}" target="_blank" onclick="event.stopPropagation()" class="px-3 py-1.5 bg-emerald-100 text-nuha-primary font-bold text-[10px] rounded-lg hover:bg-emerald-200">Lihat QRIS</a>` : ''}
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            </div>
-
-                            <button onclick="submitInfaqDonation()" class="btn-shimmer w-full py-4 bg-nuha-primary text-white font-bold text-sm rounded-2xl hover:bg-nuha-dark shadow-md transition">Tunaikan Infaq Sekarang &rarr;</button>
-                        </div>
+                    <div class="sm:text-right">
+                      <span class="text-emerald-200/80 block text-[11px]">Dana yang Diperlukan</span>
+                      <span class="font-bold text-white text-base">-</span>
                     </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-[#C59B27] to-[#F5D77F]" style="width: 0%;"></div>
+                  </div>
                 </div>
-            `;
-            return container;
-        }
-
-        function selectFormPaymentMethod(id) {
-            state.selectedFormPaymentId = id;
-            renderApp();
-        }
-
-        function submitInfaqDonation() {
-            const rawAmt = document.getElementById('manual-checkout-amount')?.value;
-            const amt = parseFormattedNumber(rawAmt);
-            const name = document.getElementById('donor-name')?.value || 'Hamba Allah';
-
-            if (amt >= 10000) {
-                alert(`Terima kasih ${name}, infaq sebesar ${formatRupiah(amt)} berhasil diinisiasi. Silakan lakukan transfer dan isi form konfirmasi!`);
-                navigateTo('konfirmasi-donasi');
-            } else {
-                alert('Nominal infaq minimal adalah Rp 10.000');
-            }
-        }
-
-        function renderKonfirmasiDonasiPage() {
-            const container = document.createElement('div');
-            container.className = "py-16 bg-white font-sans min-h-[70vh] flex items-center";
-            container.innerHTML = `
-                <div class="max-w-xl mx-auto px-4 w-full space-y-6">
-                    <div class="text-center space-y-2">
-                        <h1 class="text-3xl font-bold font-poppins text-gray-900">Konfirmasi Transfer Donasi</h1>
-                        <p class="text-xs text-gray-500">Kirim bukti transfer Anda agar verifikator admin dapat segera memprosesnya.</p>
-                    </div>
-
-                    <form onsubmit="event.preventDefault(); submitConfirmDonation();" class="p-8 border border-gray-100 rounded-3xl space-y-4 shadow-sm bg-white">
-                        <div>
-                            <label class="text-xs font-bold text-gray-700 block mb-1">Kode / Ref Transaksi</label>
-                            <input type="text" id="confirm-trx" placeholder="Contoh: TRX-8812" class="w-full p-3.5 border border-gray-200 rounded-xl text-xs" required>
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-gray-700 block mb-1">Nama Pemilik Rekening Pengirim</label>
-                            <input type="text" id="confirm-name" placeholder="Nama Anda / Hamba Allah" class="w-full p-3.5 border border-gray-200 rounded-xl text-xs" required>
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-gray-700 block mb-1">Nominal Transfer (Rp)</label>
-                            <input type="text" id="confirm-amount" placeholder="Nominal persis saat transfer..." oninput="formatNumberInput(this)" class="w-full p-3.5 border border-gray-200 rounded-xl text-xs" required>
-                        </div>
-                        <button type="submit" class="btn-shimmer w-full py-3.5 bg-nuha-primary text-white font-bold text-xs rounded-xl hover:bg-nuha-dark shadow-md">Kirim Konfirmasi Ke Admin &rarr;</button>
-                    </form>
+                ${shimmerButton('Tunaikan Infaq untuk Program Ini', `navigateTo('infaq', { infaqProgramId: ${prog.id} })`, 'w-full')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentPage === 'infaq') {
+        const chosen = state.selectedInfaqProgram || PROGRAMS[0];
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-24 max-w-4xl mx-auto px-6 space-y-6">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0E5A46]">Tunaikan Infaq</h1>
+              <p class="text-sm text-slate-600">Pembayaran terintegrasi dengan sistem Midtrans resmi.</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-r from-[#093D2F] via-[#0E5A46] to-[#0B4636] text-white px-5 py-4 border border-[#C59B27]/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] text-emerald-200/80 block">Total Infaq Terkumpul</span>
+                <span class="text-lg font-extrabold text-[#E2C266]">-</span>
+              </div>
+              <div class="sm:text-right">
+                <span class="text-[11px] text-emerald-200/80 block">Dana yang Diperlukan</span>
+                <span class="text-lg font-extrabold text-white">-</span>
+              </div>
+            </div>
+            <form onsubmit="handleMidtransCheckout(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilihan Program</label>
+                <select id="infaq-program" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E5A46]">
+                  ${PROGRAMS.map((p) => `<option value="${p.id}" ${p.id === chosen.id ? 'selected' : ''}>${p.title}</option>`).join('')}
+                </select>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FAF8F3] border border-[#C59B27]/20 text-xs text-[#0E5A46] space-y-1">
+                <div><strong>Tujuan Program:</strong> ${chosen.goal}</div>
+                <div class="flex items-center justify-between pt-1 text-slate-600">
+                  <span>Total Infaq Program: <strong>-</strong></span>
+                  <span>Dana Diperlukan: <strong>-</strong></span>
                 </div>
-            `;
-            return container;
-        }
-
-        function submitConfirmDonation() {
-            const trx = document.getElementById('confirm-trx')?.value;
-            const name = document.getElementById('confirm-name')?.value;
-            const rawAmt = document.getElementById('confirm-amount')?.value;
-            const amount = parseFormattedNumber(rawAmt);
-
-            if (trx && name && amount) {
-                if(!DB.pendingConfirmations) DB.pendingConfirmations = [];
-                DB.pendingConfirmations.unshift({
-                    id: Date.now(),
-                    trxCode: trx,
-                    donorName: name,
-                    amount: amount,
-                    status: 'Menunggu Verifikasi Admin',
-                    timestamp: new Date().toLocaleString('id-ID')
-                });
-                saveDB();
-                openThankYouModal();
-            }
-        }
-
-        function renderPublicFooter() {
-            const footer = document.createElement('footer');
-            footer.className = "bg-[#0a4228] text-white pt-14 pb-8 font-sans";
-            const logo = DB.settings.siteLogo || OFFICIAL_LOGO;
-
-            footer.innerHTML = `
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs">
-                        <div class="md:col-span-5 space-y-4">
-                            <div class="w-14 h-14 bg-white rounded-2xl p-2 flex items-center justify-center">
-                                <img src="${logo}" class="h-10 object-contain">
-                            </div>
-                            <p class="text-emerald-100/90 leading-relaxed text-xs">
-                                <strong class="text-white font-bold">${DB.settings.siteName}</strong> ${DB.settings.aboutText}
-                            </p>
-                            <div class="p-4 bg-emerald-900/60 border border-emerald-700/60 rounded-2xl text-[11px] text-emerald-100">
-                                Seluruh dana yang ditunaikan melalui Lembaga Infaq NUHA bukan bertujuan untuk pencucian uang (<em>money laundering</em>) dan bukan bersumber dari Dana Tindak Kejahatan (korupsi dan lain-lain).
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-3 space-y-3">
-                            <h4 class="font-bold text-sm text-white font-poppins">Pusat Bantuan</h4>
-                            <ul class="space-y-2 text-emerald-100/90 text-xs">
-                                <li>Kebijakan Privasi</li>
-                                <li>Syarat dan Ketentuan</li>
-                                <li>Hubungi Kami</li>
-                            </ul>
-                        </div>
-
-                        <div class="md:col-span-4 space-y-3">
-                            <h4 class="font-bold text-sm text-white font-poppins">Kontak & Alamat</h4>
-                            <p class="text-emerald-100/90 text-xs">Pondok Pesantren Nurul Hayah, Ketanggungan, Brebes, 52263</p>
-                            <p class="text-emerald-100/90 text-xs"><strong class="text-white">Telepon: (WA)</strong> ${DB.settings.phone}</p>
-                            <p class="text-emerald-100/90 text-xs"><strong class="text-white">Email:</strong> infaqnuha@gmail.com</p>
-                        </div>
-                    </div>
-
-                    <div class="border-t border-emerald-800/60 pt-6 text-center text-xs text-emerald-200/90">
-                        &copy; 2026 Lembaga Infaq Nurul Hayah (NUHA). All rights reserved.
-                    </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nominal Infaq (Rp)</label>
+                <input id="infaq-nominal" type="number" min="10000" step="1000" value="100000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:border-[#0E5A46]" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Donatur</label>
+                  <input type="text" value="${state.user?.name || ''}" placeholder="Nama lengkap atau Hamba Allah" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E5A46]" />
                 </div>
-            `;
-            return footer;
-        }
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
+                  <input type="tel" placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0E5A46]" />
+                </div>
+              </div>
+              <button type="submit" class="relative overflow-hidden py-3.5 px-6 rounded-xl bg-[#0E5A46] hover:bg-[#0B4636] text-white font-bold text-sm shadow-md transition-all group w-full">
+                <span class="nuha-gold-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#F5D77F]/55 to-transparent"></span>
+                <span class="relative z-10 flex items-center justify-center gap-2">
+                  <span>Lanjutkan Pembayaran via Midtrans</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-[#E2C266] transition-transform duration-300 group-hover:translate-x-1"></i>
+                </span>
+              </button>
+            </form>
+          </div>
+        `;
+      } else if (state.currentPage === 'laporan') {
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-5xl mx-auto px-6 space-y-6">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0E5A46]">Laporan Transparansi</h1>
+              <p class="text-sm text-slate-600">Ringkasan dana infaq dan penyaluran program secara terbuka.</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-r from-[#093D2F] via-[#0E5A46] to-[#0B4636] text-white p-6 border border-[#C59B27]/40 grid sm:grid-cols-2 gap-4">
+              <div>
+                <span class="text-xs text-emerald-200/80 block">Total Infaq Terkumpul</span>
+                <span class="text-2xl font-extrabold text-[#E2C266]">-</span>
+              </div>
+              <div>
+                <span class="text-xs text-emerald-200/80 block">Total Dana yang Diperlukan</span>
+                <span class="text-2xl font-extrabold text-white">-</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentPage === 'berita') {
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-6xl mx-auto px-6 space-y-8">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0B1F3A]">Berita & Artikel</h1>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              ${ARTICLES.map((art) => `
+                <div onclick="navigateTo('berita-detail', { articleId: ${art.id} })" class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
+                  <img src="${art.image}" alt="${art.title}" class="h-52 w-full object-cover" />
+                  <div class="p-6 space-y-2">
+                    <h2 class="text-xl font-bold text-[#0B1F3A]">${art.title}</h2>
+                    <p class="text-xs text-slate-500">${art.date} • ${art.author}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.currentPage === 'berita-detail') {
+        const art = state.selectedArticle || ARTICLES[0];
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-4xl mx-auto px-6 space-y-6">
+            <button onclick="navigateTo('berita')" class="inline-flex items-center gap-2 text-sm font-bold text-[#0E5A46] hover:text-[#C59B27] transition-colors">
+              <i data-lucide="arrow-right" class="w-4 h-4 rotate-180"></i> Kembali ke Berita & Artikel
+            </button>
+            <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+              <div class="h-64 sm:h-96 w-full overflow-hidden">
+                <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 sm:p-10 space-y-5">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                  <span class="font-semibold text-[#0E5A46]">${art.category}</span>
+                  <span>•</span><span>${art.author}</span><span>•</span><span>${art.date}</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-[#0B1F3A] leading-tight">${art.title}</h1>
+                <div class="prose max-w-none text-slate-600 leading-relaxed text-sm sm:text-base whitespace-pre-line">${art.content}</div>
+              </div>
+            </article>
+          </div>
+        `;
+      } else if (state.currentPage === 'kontak') {
+        container.innerHTML = `
+          <div class="pt-8 lg:pt-28 pb-20 max-w-5xl mx-auto px-6 space-y-8">
+            <div class="text-center space-y-2">
+              <h1 class="text-3xl lg:text-4xl font-bold text-[#0B1F3A]">Kontak Resmi</h1>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                <i data-lucide="phone" class="w-6 h-6 text-[#C59B27]"></i>
+                <h3 class="font-bold text-[#0B1F3A]">WhatsApp</h3>
+                <p class="text-sm text-slate-600">${OFFICIAL_INFO.whatsapp}</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                <i data-lucide="mail" class="w-6 h-6 text-[#C59B27]"></i>
+                <h3 class="font-bold text-[#0B1F3A]">Email</h3>
+                <p class="text-sm text-slate-600">${OFFICIAL_INFO.email}</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                <i data-lucide="map-pin" class="w-6 h-6 text-[#C59B27]"></i>
+                <h3 class="font-bold text-[#0B1F3A]">Alamat Kantor</h3>
+                <p class="text-sm text-slate-600">${OFFICIAL_INFO.address}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentPage === 'login') {
+        container.innerHTML = `
+          <div class="pt-12 lg:pt-32 pb-24 bg-[#FAF8F3] min-h-screen flex items-center justify-center px-6">
+            <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-xl border border-slate-100 space-y-6">
+              <div class="text-center space-y-2">
+                <div class="flex justify-center mb-4">
+                  <img src="https://i.imgur.com/2OsVWRY.jpeg" alt="Logo NUHA" class="h-16 w-auto object-contain mix-blend-multiply" />
+                </div>
+                <h1 class="text-2xl font-bold text-[#0B1F3A]">${state.isRegister ? 'Daftar Member NUHA' : 'Masuk Member NUHA'}</h1>
+                <p class="text-xs text-slate-500">${state.isRegister ? 'Buat akun untuk bergabung bersama keluarga besar NUHA.' : 'Gunakan Email atau akun Google untuk masuk sebagai member.'}</p>
+              </div>
+              <button onclick="handleGoogleLogin()" class="w-full py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-3 transition-colors shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                <span>Lanjutkan dengan Google</span>
+              </button>
+              <div class="relative flex items-center justify-center">
+                <div class="border-t border-slate-200 w-full"></div>
+                <span class="bg-white px-3 text-[11px] font-semibold text-slate-400 uppercase">Atau</span>
+                <div class="border-t border-slate-200 w-full"></div>
+              </div>
+              <form onsubmit="handleEmailAuth(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Email</label>
+                  <input id="auth-email" type="email" placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0B1F3A]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi</label>
+                  <input id="auth-password" type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0B1F3A]" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#0E5A46] hover:bg-[#0B4636] text-white font-bold text-sm shadow-md transition-colors">
+                  ${state.isRegister ? 'Daftar Sekarang' : 'Masuk dengan Email'}
+                </button>
+              </form>
+              <p class="text-xs text-center text-slate-500">
+                ${state.isRegister ? 'Sudah punya akun?' : 'Belum punya akun?'}
+                <button type="button" onclick="toggleAuthMode()" class="font-bold text-[#0E5A46] hover:text-[#C59B27] ml-1">
+                  ${state.isRegister ? 'Masuk' : 'Daftar'}
+                </button>
+              </p>
+            </div>
+          </div>
+        `;
+      }
 
-        // QUICK INFAQ & MODALS DEKLARASI & LOCK SCROLL
-        function openQuickInfakModal() {
-            const modal = document.getElementById('quick-infak-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+      lucide.createIcons();
+    }
 
-            document.body.style.overflow = 'hidden';
-
-            document.getElementById('qi-step-1')?.classList.remove('hidden');
-            document.getElementById('qi-step-2')?.classList.add('hidden');
-
-            renderQuickInfakMethods();
-        }
-
-        function closeQuickInfakModal() {
-            const modal = document.getElementById('quick-infak-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            if (!isAnyModalOpen()) {
-                document.body.style.overflow = '';
-            }
-        }
-
-        function renderQuickInfakMethods() {
-            const listEl = document.getElementById('qi-methods-list');
-            if (!listEl) return;
-            const methods = (DB.paymentMethods || []).filter(m => m.active !== false);
-
-            if (methods.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-gray-400 p-3 border rounded-xl bg-gray-50">Belum ada metode pembayaran dari admin.</p>`;
-                return;
-            }
-
-            if (!state.selectedQuickPaymentId) {
-                state.selectedQuickPaymentId = methods[0].id;
-            }
-
-            listEl.innerHTML = methods.map(m => {
-                const isSelected = state.selectedQuickPaymentId === m.id;
-                return `
-                    <div onclick="selectQuickPaymentMethod(${m.id})" class="p-3.5 border-2 rounded-2xl flex justify-between items-center cursor-pointer transition ${isSelected ? 'border-nuha-primary bg-emerald-50/60' : 'border-gray-200 bg-gray-50/40 hover:border-gray-300'}">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-4 h-4 rounded-full border-2 border-nuha-primary flex items-center justify-center shrink-0 ${isSelected ? 'bg-nuha-primary' : 'bg-white'}">
-                                ${isSelected ? `<i data-lucide="check" class="w-2.5 h-2.5 text-white"></i>` : ''}
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-xs text-gray-900">${m.name}</h4>
-                                <p class="text-[11px] text-nuha-primary font-mono font-bold mt-0.5">${m.account}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function selectQuickPaymentMethod(id) {
-            state.selectedQuickPaymentId = id;
-            renderQuickInfakMethods();
-        }
-
-        function openThankYouModal() {
-            const modal = document.getElementById('thankyou-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeThankYouModal() {
-            const modal = document.getElementById('thankyou-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            if (!isAnyModalOpen()) {
-                document.body.style.overflow = '';
-            }
-            navigateTo('home');
-        }
-
-        function openLoginModal() {
-            const modal = document.getElementById('login-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLoginModal() {
-            const modal = document.getElementById('login-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            if (!isAnyModalOpen()) {
-                document.body.style.overflow = '';
-            }
-        }
-
-        function isAnyModalOpen() {
-            const qi = document.getElementById('quick-infak-modal');
-            const ty = document.getElementById('thankyou-modal');
-            const lg = document.getElementById('login-modal');
-            return (qi && !qi.classList.contains('hidden')) ||
-                   (ty && !ty.classList.contains('hidden')) ||
-                   (lg && !lg.classList.contains('hidden'));
-        }
-
-        function processQuickInfakStep1() {
-            const amtVal = document.getElementById('qi-amount')?.value;
-            const amt = parseFormattedNumber(amtVal);
-            if (amt < 10000) {
-                alert('Nominal infaq minimal adalah Rp 10.000');
-                return;
-            }
-
-            const methods = (DB.paymentMethods || []).filter(m => m.active !== false);
-            if (!state.selectedQuickPaymentId && methods.length > 0) {
-                state.selectedQuickPaymentId = methods[0].id;
-            }
-
-            const selectedMethod = methods.find(m => m.id === state.selectedQuickPaymentId) || methods[0];
-            if (!selectedMethod) {
-                alert('Belum ada metode pembayaran yang tersedia.');
-                return;
-            }
-
-            const infoBox = document.getElementById('qi-target-info');
-            if (infoBox) {
-                infoBox.innerHTML = `
-                    <p class="font-bold text-gray-900 text-xs">${selectedMethod.name}</p>
-                    <p class="font-mono text-nuha-primary text-sm font-bold mt-0.5">${selectedMethod.account}</p>
-                    ${selectedMethod.qrImage ? `<div class="mt-2"><a href="${selectedMethod.qrImage}" target="_blank" class="inline-block px-3 py-1 bg-nuha-primary text-white font-bold text-[10px] rounded-lg">Buka QRIS Barcode</a></div>` : ''}
-                `;
-            }
-
-            const totalDisp = document.getElementById('qi-total-display');
-            if (totalDisp) totalDisp.innerText = formatRupiah(amt);
-
-            document.getElementById('qi-step-1')?.classList.add('hidden');
-            document.getElementById('qi-step-2')?.classList.remove('hidden');
-        }
-
-        function goToKonfirmasiFromQuickInfak() {
-            closeQuickInfakModal();
-            openThankYouModal();
-        }
-
-        function togglePasswordVisibility() {
-            const passInput = document.getElementById('modal-password');
-            if (passInput) passInput.type = passInput.type === 'password' ? 'text' : 'password';
-        }
-
-        function toggleModalAuthMode(isRegister) {
-            const extra = document.getElementById('reg-extra-fields');
-            if (isRegister) extra?.classList.remove('hidden');
-            else extra?.classList.add('hidden');
-        }
-
-        function submitModalLogin() {
-            const email = document.getElementById('modal-email')?.value;
-            if (email) {
-                closeLoginModal();
-                alert(`Login Berhasil sebagai ${email}`);
-            }
-        }
-
-        function openInfakCheckout(cat) {
-            navigateTo('checkout');
-        }
-
-        function navigateTo(tab) {
-            state.currentTab = tab;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            renderApp();
-        }
-
-        window.onload = function() {
-            renderApp();
-        };
-    </script>
+    // Initial render
+    renderDesktopAuth();
+    updateNavHighlight();
+    renderPage();
+  </script>
 </body>
 </html>
