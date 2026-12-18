@@ -51,13 +51,12 @@
   <div id="intro-video-overlay" class="fixed inset-0 z-[100] w-full h-[100dvh] bg-black flex items-center justify-center transition-opacity duration-700 overflow-hidden">
     <video
       id="intro-video"
-      src="https://i.imgur.com/K3uz0nj.mp4"
       autoplay
       muted
       playsinline
       webkit-playsinline
       preload="auto"
-      class="w-full h-full object-contain sm:object-cover"
+      class="w-full h-full object-cover"
     ></video>
   </div>
 
@@ -1332,6 +1331,10 @@
     };
 
     if (introVideo) {
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
+      introVideo.src = isMobile
+        ? 'https://i.imgur.com/bqGFXO7.mp4'
+        : 'https://i.imgur.com/K3uz0nj.mp4';
       introVideo.muted = true;
       introVideo.playsInline = true;
       introVideo.addEventListener('ended', closeIntroVideo);
@@ -1347,12 +1350,8 @@
         }
       };
 
-      if (introVideo.readyState >= 2) {
-        startVideo();
-      } else {
-        introVideo.addEventListener('canplay', startVideo, { once: true });
-        introVideo.load();
-      }
+      introVideo.addEventListener('canplay', startVideo, { once: true });
+      introVideo.load();
 
       // Batas waktu aman apabila video macet saat buffering di jaringan lambat
       setTimeout(closeIntroVideo, 12000);
